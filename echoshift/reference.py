@@ -6,7 +6,7 @@ from enum import Enum
 from types import MappingProxyType
 from typing import Optional
 
-from .protocol import Dialogue, Event, Field, Operation, Turn, Value
+from .protocol import Dialogue, Event, Field, Operation, Turn, Value, value_key
 
 
 class Status(Enum):
@@ -24,6 +24,20 @@ class Fact:
     value: Optional[Value] = None
     candidates: tuple[Value, ...] = ()
     valid_until: Optional[int] = None
+
+    def _key(self) -> tuple:
+        return (
+            self.status,
+            self.valid_from,
+            value_key(self.value),
+            tuple(map(value_key, self.candidates)),
+            self.valid_until,
+        )
+
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, Fact):
+            return NotImplemented
+        return self._key() == other._key()
 
 
 def _transition(previous: Optional[Fact], event: Event, number: int) -> Fact:

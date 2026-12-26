@@ -138,7 +138,7 @@ class _Scenario:
             target = (self.lecture, self.dates[0])[index]
             text = f"{self.names[0]}{activity}改到 12 月 {self.new_day} 日。"
             event = Event(target, Operation.UPDATE, _date(self.new_day))
-        return Turn(number, text, events=(event,))
+        return Turn(number, text, events=(event,), intervention=True)
 
     def question(self, number: int) -> Turn:
         if self.task is Task.DISTRACTION:
