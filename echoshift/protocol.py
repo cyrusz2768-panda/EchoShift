@@ -20,7 +20,7 @@ def _validate_value(value: Value) -> None:
         if not isfinite(value):
             raise ValueError("numeric values must be finite")
     elif not isinstance(value, int):
-        raise ValueError("expected a string, number or boolean")
+        raise TypeError("expected a string, number or boolean")
 
 
 @dataclass(frozen=True)

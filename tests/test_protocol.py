@@ -1,12 +1,22 @@
 import unittest
 from dataclasses import FrozenInstanceError
+from typing import Optional, get_type_hints
 
-from echoshift.protocol import Dialogue, Event, Field, Operation, Turn
+from echoshift.protocol import Dialogue, Event, Field, Operation, Turn, Value
+from echoshift.reference import Fact
 
 DATE = Field("physics", "exam_date")
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_runtime_types_agree_between_annotations_and_facts(self):
+        for schema in (Event, Fact):
+            with self.subTest(schema=schema):
+                hints = get_type_hints(schema)
+                self.assertEqual(hints["value"], Optional[Value])
+                self.assertEqual(hints["candidates"], tuple[Value, ...])
+        self.assertEqual(get_type_hints(Turn)["assistant_text"], Optional[str])
+
     def test_field_identity_uses_both_parts(self):
         self.assertEqual(str(DATE), "physics.exam_date")
         self.assertEqual(DATE, Field("physics", "exam_date"))
@@ -26,7 +36,6 @@ class ProtocolTests(unittest.TestCase):
             (Operation.CONFLICT, None, ()),
             (Operation.CONFLICT, None, ("12-26",)),
             (Operation.CONFLICT, None, ("12-26", "12-26")),
-            (Operation.CONFLICT, None, ("12-26", None)),
         ]
         for payload in invalid:
             with self.subTest(payload=payload), self.assertRaises(ValueError):
@@ -35,9 +44,14 @@ class ProtocolTests(unittest.TestCase):
             Event(DATE, "add", "12-23")
         with self.assertRaises(TypeError):
             Event(DATE, Operation.CONFLICT, candidates="12-26")
+        with self.assertRaises(TypeError):
+            Event(DATE, Operation.CONFLICT, candidates=("12-26", None))
 
     def test_only_nonempty_text_and_finite_scalars_are_values(self):
-        for value in ("", "  ", [], {}, float("nan"), float("inf")):
+        for value in ([], {}):
+            with self.subTest(value=value), self.assertRaises(TypeError):
+                Event(DATE, Operation.ADD, value)
+        for value in ("", "  ", float("nan"), float("inf")):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 Event(DATE, Operation.ADD, value)
         for value in (False, 0, 1.5, "12-27"):
