@@ -10,3 +10,5 @@ htmlcov/
 .ruff_cache/
 .DS_Store
 .env
+/inputs.jsonl
+/references.jsonl
