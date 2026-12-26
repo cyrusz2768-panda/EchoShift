@@ -1,6 +1,7 @@
 """Export either model requests or evaluator-only references as JSON Lines."""
 
 import argparse
+import hashlib
 import json
 from itertools import product
 from typing import Optional
@@ -14,11 +15,37 @@ def model_request(dialogue: Dialogue) -> dict[str, list[dict[str, str]]]:
     return {"messages": dialogue.model_messages(len(dialogue.turns))}
 
 
-def _reference(
-    pair: Pair, variant: str, case: Dialogue, checkpoint: str, probe: Dialogue
-) -> dict:
-    return {
+def request_id(case_id: str, checkpoint: str, request: dict) -> str:
+    """Evaluator-only binding. Identical before-probes still have distinct IDs."""
+    payload = json.dumps(
+        [case_id, checkpoint, request],
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+        allow_nan=False,
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def checkpoint_dialogue(case: Dialogue, change_turn: int, checkpoint: str) -> Dialogue:
+    if checkpoint == "before":
+        return probe_after(case, change_turn - 1)
+    if checkpoint == "after":
+        return probe_after(case, change_turn)
+    if checkpoint == "final":
+        return case
+    raise ValueError("invalid checkpoint")
+
+
+def reference_sample(
+    pair: Pair, variant: str, checkpoint: str
+) -> tuple[Dialogue, dict]:
+    """Keep the annotated prefix and its private export bound together."""
+    case = {"A": pair.a, "B": pair.b}[variant]
+    probe = checkpoint_dialogue(case, pair.change_turn, checkpoint)
+    return probe, {
         "version": DATASET_VERSION,
+        "request_id": request_id(case.case_id, checkpoint, model_request(probe)),
         "task": pair.task.value,
         "seed": pair.seed,
         "length": len(case.turns),
@@ -82,16 +109,12 @@ def main(argv: Optional[list[str]] = None) -> None:
     for seed, length, task in product(args.seed, args.length, tasks):
         pair = generate_pair(task, seed=seed, length=length, distance=args.distance)
         for variant, case in (("A", pair.a), ("B", pair.b)):
-            if args.checkpoint == "before":
-                probe = probe_after(case, pair.change_turn - 1)
-            elif args.checkpoint == "after":
-                probe = probe_after(case, pair.change_turn)
-            else:
-                probe = case
             if args.reference:
-                record = _reference(pair, variant, case, args.checkpoint, probe)
+                _, record = reference_sample(pair, variant, args.checkpoint)
             else:
-                record = model_request(probe)
+                record = model_request(
+                    checkpoint_dialogue(case, pair.change_turn, args.checkpoint)
+                )
             print(json.dumps(record, ensure_ascii=False, sort_keys=True))
 
 

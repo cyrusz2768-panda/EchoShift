@@ -14,6 +14,7 @@ def exam_dialogue(*, cancel_exam: bool = False) -> Dialogue:
         cancellation = Turn(
             5,
             "概率统计暂时取消考试。",
+            intervention=True,
             events=(
                 Event(STATISTICS_DATE, Operation.RETRACT),
                 Event(STATISTICS_EXAM, Operation.ADD, "暂时取消"),
@@ -23,6 +24,7 @@ def exam_dialogue(*, cancel_exam: bool = False) -> Dialogue:
         cancellation = Turn(
             5,
             "概率统计暂时取消复习安排。",
+            intervention=True,
             events=(Event(STATISTICS_REVIEW, Operation.ADD, "暂时取消"),),
         )
 
@@ -47,6 +49,7 @@ def exam_dialogue(*, cancel_exam: bool = False) -> Dialogue:
             Turn(
                 4,
                 "更新一下，大学物理推迟到了 12 月 27 日。",
+                intervention=True,
                 events=(Event(PHYSICS_DATE, Operation.UPDATE, "12-27"),),
             ),
             cancellation,

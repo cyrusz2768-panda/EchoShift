@@ -11,9 +11,11 @@ Value = Union[str, int, float, bool]
 def _validate_text(text: str, name: str) -> None:
     if not isinstance(text, str) or not text.strip():
         raise ValueError(f"{name} must be non-empty text")
+    # JSON escapes can decode to unpaired surrogates that break UTF-8 reports.
+    text.encode("utf-8")
 
 
-def _validate_value(value: Value) -> None:
+def validate_value(value: Value) -> None:
     if isinstance(value, str):
         _validate_text(value, "value")
     elif isinstance(value, float):
@@ -21,6 +23,15 @@ def _validate_value(value: Value) -> None:
             raise ValueError("numeric values must be finite")
     elif not isinstance(value, int):
         raise TypeError("expected a string, number or boolean")
+
+
+def value_key(value: Optional[Value]) -> tuple[str, Optional[Value]]:
+    """Keep JSON booleans distinct from numbers, but allow 1 == 1.0."""
+    if value is None:
+        return "none", None
+    if isinstance(value, bool):
+        return "boolean", value
+    return ("text" if isinstance(value, str) else "number"), value
 
 
 @dataclass(frozen=True)
@@ -66,7 +77,7 @@ class Event:
         if self.operation in (Operation.ADD, Operation.UPDATE):
             if self.value is None or self.candidates:
                 raise ValueError("add and update require exactly one value")
-            _validate_value(self.value)
+            validate_value(self.value)
         elif self.operation is Operation.RETRACT:
             if self.value is not None or self.candidates:
                 raise ValueError("retract takes no value or candidates")
@@ -74,9 +85,22 @@ class Event:
             if self.value is not None or len(self.candidates) < 2:
                 raise ValueError("conflict requires competing candidates and no value")
             for candidate in self.candidates:
-                _validate_value(candidate)
-            if len(set(self.candidates)) != len(self.candidates):
+                validate_value(candidate)
+            if len(set(map(value_key, self.candidates))) != len(self.candidates):
                 raise ValueError("conflict candidates must be distinct")
+
+    def _key(self) -> tuple:
+        return (
+            self.field,
+            self.operation,
+            value_key(self.value),
+            tuple(map(value_key, self.candidates)),
+        )
+
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, Event):
+            return NotImplemented
+        return self._key() == other._key()
 
 
 @dataclass(frozen=True)
@@ -86,6 +110,7 @@ class Turn:
     events: tuple[Event, ...] = ()
     checks: tuple[Field, ...] = ()
     assistant_text: Optional[str] = None
+    intervention: bool = False
 
     def __post_init__(self) -> None:
         if type(self.number) is not int or self.number < 1:
@@ -93,6 +118,8 @@ class Turn:
         _validate_text(self.user_text, "user_text")
         if self.assistant_text is not None:
             _validate_text(self.assistant_text, "assistant_text")
+        if type(self.intervention) is not bool:
+            raise TypeError("intervention must be a boolean")
         object.__setattr__(self, "events", tuple(self.events))
         object.__setattr__(self, "checks", tuple(self.checks))
         if not all(isinstance(event, Event) for event in self.events):
