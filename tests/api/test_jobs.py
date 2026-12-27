@@ -154,6 +154,39 @@ class Workers(APITest):
         )
         self.wait_for(self.create(tasks=["addition"]))
 
+    def test_storage_recovery_retries_only_failure_and_releases_capacity(self):
+        self.start(workers=1, max_pending=1)
+        original_fail = Store.fail
+        attempts = []
+
+        def fail_while_locked(store, run_id):
+            attempts.append(run_id)
+            if len(attempts) <= 2:
+                raise sqlite3.OperationalError("database is locked")
+            original_fail(store, run_id)
+
+        with (
+            patch.object(
+                Store,
+                "succeed",
+                side_effect=sqlite3.OperationalError("database is locked"),
+            ) as publish,
+            patch.object(Store, "fail", fail_while_locked),
+            patch.object(
+                MockModel, "complete", autospec=True, side_effect=MockModel.complete
+            ) as complete,
+        ):
+            url = self.create(tasks=["update"])
+            failed = self.wait_for(url, "failed")
+
+        self.assertEqual(attempts, [failed["run_id"]] * 3)
+        publish.assert_called_once()
+        self.assertEqual(complete.call_count, 2)  # One call per side, no replay.
+        self.assertEqual(failed["error"], "execution_failed")
+        self.assertIsNotNone(failed["finished_at"])
+        self.assertEqual(self.sizes(), [1, 0, 0, 0])
+        self.wait_for(self.create(tasks=["addition"]))
+
     def test_parallel_workers_and_queue_limit_without_blocking_api(self):
         self.start(workers=2, max_pending=3)
         started, release = Event(), Event()

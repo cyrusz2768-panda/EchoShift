@@ -131,8 +131,14 @@ class RunService:
         return job
 
     def _worker(self):
+        pending_failure = None
         while not self.stopping.is_set():
             try:
+                # Keep the claimed ID across SQLite errors. Only retry the
+                # conditional failure write, never the model calls.
+                if pending_failure is not None:
+                    self.store.fail(pending_failure)
+                    pending_failure = None
                 with self.ready:
                     if self.stopping.is_set():
                         return
@@ -146,7 +152,7 @@ class RunService:
                     pass
                 except Exception:  # noqa: BLE001 - isolate each job
                     # Neither third-party errors nor internal paths belong in jobs/logs.
-                    self.store.fail(job["run_id"])
+                    pending_failure = job["run_id"]
             except sqlite3.Error:
                 # Transient storage failures must not permanently remove a worker.
                 self.stopping.wait(1)
