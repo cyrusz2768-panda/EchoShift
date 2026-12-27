@@ -97,8 +97,8 @@ def replay_trace(trace: dict) -> dict:
         calls = iter(record["calls"])
 
         def observe(messages: tuple[Message, ...]) -> dict:
-            call = next(calls)
-            if call["messages"] != [asdict(m) for m in messages]:
+            call = next(calls, None)
+            if call is None or call["messages"] != [asdict(m) for m in messages]:
                 raise ValueError("unexpected input")
             return _recorded(call, config)
 
@@ -115,7 +115,6 @@ def replay_trace(trace: dict) -> dict:
         OverflowError,
         ModelError,
         RecursionError,
-        StopIteration,
     ):
         raise ValueError("invalid, inconsistent or incompatible trace") from None
 

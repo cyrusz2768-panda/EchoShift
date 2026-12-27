@@ -121,6 +121,11 @@ class ModelError(Exception):
         super().__init__(self.code)
 
 
+def decode_escapes(text: str) -> str:
+    """Inspect JSON escapes even in malformed replies, without altering scoring."""
+    return _ESCAPE.sub(lambda m: m[2] or chr(int(m[1], 16)), text)
+
+
 def _check_text(text: str, limit: int) -> None:
     if not isinstance(text, str):
         raise ModelError("invalid_response")
@@ -128,12 +133,8 @@ def _check_text(text: str, limit: int) -> None:
         raise ModelError("response_too_large")
     if sensitive(text):
         raise ModelError("sensitive_response")
-    # Check escapes even in malformed JSON and duplicate keys. Never rewrite
-    # the actual text for scoring.
-    if "\\" in text:
-        decoded = _ESCAPE.sub(lambda m: m[2] or chr(int(m[1], 16)), text)
-        if sensitive(decoded):
-            raise ModelError("sensitive_response")
+    if "\\" in text and sensitive(decode_escapes(text)):
+        raise ModelError("sensitive_response")
 
 
 def empty_reply() -> dict:
@@ -207,9 +208,11 @@ def retryable(error: Optional[str], status: Optional[int]) -> bool:
 class ModelClient:
     """One run, one bounded set of workers. Never retry an in-flight attempt."""
 
-    def __init__(self, model: ModelAdapter):
+    def __init__(
+        self, model: ModelAdapter, *, slots: Optional[BoundedSemaphore] = None
+    ):
         self.model = model
-        self._slots = BoundedSemaphore(4)
+        self._slots = slots if slots is not None else BoundedSemaphore(4)
 
     def _timed_attempt(
         self, messages: tuple[Message, ...]
@@ -218,9 +221,10 @@ class ModelClient:
 
         def work() -> None:
             try:
-                output.put(_attempt(self.model, messages))
+                result = _attempt(self.model, messages)
             finally:
                 self._slots.release()
+            output.put(result)
 
         # Socket timeouts alone don't bound DNS or a slow trickle of bytes.
         if not self._slots.acquire(blocking=False):
