@@ -62,7 +62,7 @@ def reference_sample(
             else {
                 "status": fact.status.value,
                 "value": fact.value,
-                "candidates": fact.candidates,
+                "candidates": list(fact.candidates),
                 "valid_from": fact.valid_from,
             }
             for key, fact in expected(probe).items()

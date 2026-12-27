@@ -24,9 +24,10 @@ class RequestFailure:
         self.reason.encode("utf-8")
 
 
-def _history(
+def field_history(
     dialogue: Dialogue, field: Field, versions: tuple[Fact, ...]
 ) -> list[dict]:
+    """Describe the versions available at a checkpoint or main-turn snapshot."""
     evidence = []
     for fact in versions:
         turn = dialogue.turns[fact.valid_from - 1]
@@ -148,7 +149,7 @@ def _score_field(
     checked: bool,
     last_change: int,
 ) -> dict:
-    history = _history(dialogue, field, versions)
+    history = field_history(dialogue, field, versions)
     role = _role(history)
     has_expired, observations = _attribute_claims(field, versions, claims)
     # Before any intervention an incorrect baseline answer cannot be collateral.
