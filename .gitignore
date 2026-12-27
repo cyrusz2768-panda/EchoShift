@@ -12,6 +12,11 @@ htmlcov/
 .env
 .env.*
 *.trace.json
+*.results.json
 /traces/
+/data/
+*.sqlite3
+*.sqlite3-*
+*.sqlite3.lock
 /inputs.jsonl
 /references.jsonl

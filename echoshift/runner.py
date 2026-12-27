@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 from collections import Counter, defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import asdict, dataclass
 from itertools import product
 from typing import Optional
@@ -34,11 +34,15 @@ CHECKPOINTS = ("before", "after", "final")
 Invoke = Callable[[tuple[Message, ...]], dict]
 
 
-def digest(data: object) -> str:
-    encoded = json.dumps(
+def canonical(data: object) -> str:
+    """The M4 wire representation used for checksums, including streamed rows."""
+    return json.dumps(
         data, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
     )
-    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+
+
+def digest(data: object) -> str:
+    return hashlib.sha256(canonical(data).encode("utf-8")).hexdigest()
 
 
 @dataclass(frozen=True)
@@ -277,7 +281,7 @@ def _run_case(
     }
 
 
-def _summary(results: list[dict], calls: list[dict]) -> dict:
+def summarize_run(results: list[dict], calls: list[dict]) -> dict:
     summary = summarize(results)
     summary["outcomes"] = dict(Counter(r["outcome"] for r in results))
     summary["calls"] = len(calls)
@@ -315,16 +319,19 @@ def _summary(results: list[dict], calls: list[dict]) -> dict:
     return summary
 
 
-def execute(plan: RunPlan, model: dict, invoke: Invoke, run_id: str) -> dict:
-    """The only difference between live execution and replay is the reply source."""
-    cases, calls, results = [], [], []
+def iter_cases(plan: RunPlan, invoke: Invoke) -> Iterator[tuple[dict, list, list]]:
+    """Allow a sink to persist and release each side before the next one."""
     for seed, length, distance, task in product(
         plan.seeds, plan.lengths, plan.distances, plan.tasks
     ):
         pair = generate_pair(Task(task), seed=seed, length=length, distance=distance)
         for variant in ("A", "B"):
-            cases.append(_run_case(pair, variant, plan, invoke, calls, results))
+            calls, results = [], []
+            case = _run_case(pair, variant, plan, invoke, calls, results)
+            yield case, calls, results
 
+
+def trace_header(plan: RunPlan, model: dict, run_id: str) -> dict:
     conditions = {
         "plan": plan.export(),
         "prompt_version": PROMPT_VERSION,
@@ -335,15 +342,27 @@ def execute(plan: RunPlan, model: dict, invoke: Invoke, run_id: str) -> dict:
     settings = {
         k: v for k, v in model.items() if k not in ("adapter", "name", "endpoint")
     }
-    trace = {
+    return {
         **conditions,
         "conditions_id": digest([conditions, PROMPT, settings]),
         "run_id": run_id,
         "model": model,
+    }
+
+
+def execute(plan: RunPlan, model: dict, invoke: Invoke, run_id: str) -> dict:
+    """The only difference between live execution and replay is the reply source."""
+    cases, calls, results = [], [], []
+    for case, case_calls, case_results in iter_cases(plan, invoke):
+        cases.append(case)
+        calls.extend(case_calls)
+        results.extend(case_results)
+    trace = {
+        **trace_header(plan, model, run_id),
         "cases": cases,
         "calls": calls,
         "results": results,
-        "summary": _summary(results, calls),
+        "summary": summarize_run(results, calls),
     }
     trace["checksum"] = digest(trace)
     return trace
