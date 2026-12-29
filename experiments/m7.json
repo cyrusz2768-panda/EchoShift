@@ -1,0 +1,43 @@
+{
+  "version": "m7-v1",
+  "models_usd_per_million": {
+    "gpt-5.4-mini-2026-03-17": [0.75, 4.5],
+    "gpt-5.4-2026-03-05": [2.5, 15]
+  },
+  "settings": {
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 512,
+    "timeout": 60,
+    "retries": 0,
+    "max_response_bytes": 16384
+  },
+  "planning_tokens": {"main": 24, "final": 200, "message": 4, "request": 3},
+  "order_seed": 72109,
+  "bootstrap_seed": 73002,
+  "bootstrap_draws": 5000,
+  "pilot_seeds": [901],
+  "demo_seeds": [41, 42, 43],
+  "main_first_seed": 1000,
+  "main_count": 100,
+  "subset_count": 20,
+  "cells": {
+    "anchor":      {"length": 24, "distance": 8},
+    "addition":    {"length": 24, "distance": 8, "task": "addition"},
+    "deletion":    {"length": 24, "distance": 8, "task": "deletion"},
+    "conflict":    {"length": 24, "distance": 8, "task": "conflict"},
+    "distraction": {"length": 24, "distance": 8, "task": "distraction"},
+    "short":       {"length": 6,  "distance": 1},
+    "medium":      {"length": 12, "distance": 1},
+    "near":        {"length": 24, "distance": 1},
+    "long":        {"length": 48, "distance": 1},
+    "gap4":        {"length": 24, "distance": 4},
+    "gap16":       {"length": 24, "distance": 16},
+    "check":       {"length": 24, "distance": 8, "prompt_version": "exam-check-v1"},
+    "partial":     {"length": 24, "distance": 8, "context_turns": 10},
+    "hidden":      {"length": 24, "distance": 8, "context_turns": 8},
+    "interactive": {"length": 6,  "distance": 1, "mode": "interactive", "subset": true},
+    "repeat2":     {"length": 24, "distance": 8, "repeat": 2, "subset": true},
+    "repeat3":     {"length": 24, "distance": 8, "repeat": 3, "subset": true}
+  }
+}

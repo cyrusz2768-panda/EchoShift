@@ -37,7 +37,7 @@ def save_trace(trace: dict, path: Path) -> None:
         stream.write("\n")
 
 
-def _recorded(call: dict, config: ModelConfig) -> dict:
+def recorded_reply(call: dict, config: ModelConfig) -> dict:
     """Only observed reply and timing data may be reused during replay."""
     attempts = call["attempts"]
     if not 1 <= len(attempts) <= config.retries + 1:
@@ -100,7 +100,7 @@ def replay_trace(trace: dict) -> dict:
             call = next(calls, None)
             if call is None or call["messages"] != [asdict(m) for m in messages]:
                 raise ValueError("unexpected input")
-            return _recorded(call, config)
+            return recorded_reply(call, config)
 
         rebuilt = execute(plan, {"adapter": adapter, **asdict(config)}, observe, run_id)
         if rebuilt["checksum"] != checksum:

@@ -1,0 +1,360 @@
+{
+  "encoding": "o200k_base",
+  "main": {
+    "combined": {
+      "calls": 6240,
+      "checks": 5840,
+      "input": 3178896,
+      "output": 1177600,
+      "pairs": 2920,
+      "stress_input": 11382220,
+      "stress_output": 3194880
+    },
+    "per_model": {
+      "calls": 3120,
+      "checks": 2920,
+      "input": 1589448,
+      "output": 588800,
+      "pairs": 1460,
+      "stress_input": 5691110,
+      "stress_output": 1597440
+    },
+    "per_model_by_cell": {
+      "addition": {
+        "calls": 200,
+        "checks": 200,
+        "input": 111073,
+        "output": 40000,
+        "pairs": 100,
+        "stress_input": 372573,
+        "stress_output": 102400
+      },
+      "anchor": {
+        "calls": 200,
+        "checks": 200,
+        "input": 112961,
+        "output": 40000,
+        "pairs": 100,
+        "stress_input": 378917,
+        "stress_output": 102400
+      },
+      "check": {
+        "calls": 200,
+        "checks": 200,
+        "input": 121361,
+        "output": 40000,
+        "pairs": 100,
+        "stress_input": 411317,
+        "stress_output": 102400
+      },
+      "conflict": {
+        "calls": 200,
+        "checks": 200,
+        "input": 116761,
+        "output": 40000,
+        "pairs": 100,
+        "stress_input": 392449,
+        "stress_output": 102400
+      },
+      "deletion": {
+        "calls": 200,
+        "checks": 200,
+        "input": 113361,
+        "output": 40000,
+        "pairs": 100,
+        "stress_input": 381583,
+        "stress_output": 102400
+      },
+      "distraction": {
+        "calls": 200,
+        "checks": 200,
+        "input": 110748,
+        "output": 40000,
+        "pairs": 100,
+        "stress_input": 369338,
+        "stress_output": 102400
+      },
+      "gap16": {
+        "calls": 200,
+        "checks": 200,
+        "input": 112961,
+        "output": 40000,
+        "pairs": 100,
+        "stress_input": 378917,
+        "stress_output": 102400
+      },
+      "gap4": {
+        "calls": 200,
+        "checks": 200,
+        "input": 112961,
+        "output": 40000,
+        "pairs": 100,
+        "stress_input": 378917,
+        "stress_output": 102400
+      },
+      "hidden": {
+        "calls": 200,
+        "checks": 200,
+        "input": 60214,
+        "output": 40000,
+        "pairs": 100,
+        "stress_input": 229800,
+        "stress_output": 102400
+      },
+      "interactive": {
+        "calls": 240,
+        "checks": 40,
+        "input": 70774,
+        "output": 12800,
+        "pairs": 20,
+        "stress_input": 530824,
+        "stress_output": 122880
+      },
+      "long": {
+        "calls": 200,
+        "checks": 200,
+        "input": 188649,
+        "output": 40000,
+        "pairs": 100,
+        "stress_input": 593207,
+        "stress_output": 102400
+      },
+      "medium": {
+        "calls": 200,
+        "checks": 200,
+        "input": 75009,
+        "output": 40000,
+        "pairs": 100,
+        "stress_input": 271577,
+        "stress_output": 102400
+      },
+      "near": {
+        "calls": 200,
+        "checks": 200,
+        "input": 112961,
+        "output": 40000,
+        "pairs": 100,
+        "stress_input": 378917,
+        "stress_output": 102400
+      },
+      "partial": {
+        "calls": 200,
+        "checks": 200,
+        "input": 68263,
+        "output": 40000,
+        "pairs": 100,
+        "stress_input": 252649,
+        "stress_output": 102400
+      },
+      "repeat2": {
+        "calls": 40,
+        "checks": 40,
+        "input": 22610,
+        "output": 8000,
+        "pairs": 20,
+        "stress_input": 75791,
+        "stress_output": 20480
+      },
+      "repeat3": {
+        "calls": 40,
+        "checks": 40,
+        "input": 22610,
+        "output": 8000,
+        "pairs": 20,
+        "stress_input": 75791,
+        "stress_output": 20480
+      },
+      "short": {
+        "calls": 200,
+        "checks": 200,
+        "input": 56171,
+        "output": 40000,
+        "pairs": 100,
+        "stress_input": 218543,
+        "stress_output": 102400
+      }
+    },
+    "prices": {
+      "gpt-5.4-2026-03-05": {
+        "stress_usd": 38.189375,
+        "usd": 12.80562
+      },
+      "gpt-5.4-mini-2026-03-17": {
+        "stress_usd": 11.4568125,
+        "usd": 3.841686
+      }
+    },
+    "stress_usd": 49.6461875,
+    "usd": 16.647306
+  },
+  "pilot": {
+    "combined": {
+      "calls": 80,
+      "checks": 60,
+      "input": 36622,
+      "output": 12480,
+      "pairs": 30,
+      "stress_input": 153268,
+      "stress_output": 40960
+    },
+    "per_model": {
+      "calls": 40,
+      "checks": 30,
+      "input": 18311,
+      "output": 6240,
+      "pairs": 15,
+      "stress_input": 76634,
+      "stress_output": 20480
+    },
+    "per_model_by_cell": {
+      "addition": {
+        "calls": 2,
+        "checks": 2,
+        "input": 1107,
+        "output": 400,
+        "pairs": 1,
+        "stress_input": 3713,
+        "stress_output": 1024
+      },
+      "anchor": {
+        "calls": 2,
+        "checks": 2,
+        "input": 1129,
+        "output": 400,
+        "pairs": 1,
+        "stress_input": 3781,
+        "stress_output": 1024
+      },
+      "check": {
+        "calls": 2,
+        "checks": 2,
+        "input": 1213,
+        "output": 400,
+        "pairs": 1,
+        "stress_input": 4105,
+        "stress_output": 1024
+      },
+      "conflict": {
+        "calls": 2,
+        "checks": 2,
+        "input": 1167,
+        "output": 400,
+        "pairs": 1,
+        "stress_input": 3917,
+        "stress_output": 1024
+      },
+      "deletion": {
+        "calls": 2,
+        "checks": 2,
+        "input": 1133,
+        "output": 400,
+        "pairs": 1,
+        "stress_input": 3807,
+        "stress_output": 1024
+      },
+      "distraction": {
+        "calls": 2,
+        "checks": 2,
+        "input": 1107,
+        "output": 400,
+        "pairs": 1,
+        "stress_input": 3678,
+        "stress_output": 1024
+      },
+      "gap16": {
+        "calls": 2,
+        "checks": 2,
+        "input": 1129,
+        "output": 400,
+        "pairs": 1,
+        "stress_input": 3781,
+        "stress_output": 1024
+      },
+      "gap4": {
+        "calls": 2,
+        "checks": 2,
+        "input": 1129,
+        "output": 400,
+        "pairs": 1,
+        "stress_input": 3781,
+        "stress_output": 1024
+      },
+      "hidden": {
+        "calls": 2,
+        "checks": 2,
+        "input": 598,
+        "output": 400,
+        "pairs": 1,
+        "stress_input": 2292,
+        "stress_output": 1024
+      },
+      "interactive": {
+        "calls": 12,
+        "checks": 2,
+        "input": 3566,
+        "output": 640,
+        "pairs": 1,
+        "stress_input": 26590,
+        "stress_output": 6144
+      },
+      "long": {
+        "calls": 2,
+        "checks": 2,
+        "input": 1899,
+        "output": 400,
+        "pairs": 1,
+        "stress_input": 5971,
+        "stress_output": 1024
+      },
+      "medium": {
+        "calls": 2,
+        "checks": 2,
+        "input": 753,
+        "output": 400,
+        "pairs": 1,
+        "stress_input": 2713,
+        "stress_output": 1024
+      },
+      "near": {
+        "calls": 2,
+        "checks": 2,
+        "input": 1129,
+        "output": 400,
+        "pairs": 1,
+        "stress_input": 3781,
+        "stress_output": 1024
+      },
+      "partial": {
+        "calls": 2,
+        "checks": 2,
+        "input": 683,
+        "output": 400,
+        "pairs": 1,
+        "stress_input": 2527,
+        "stress_output": 1024
+      },
+      "short": {
+        "calls": 2,
+        "checks": 2,
+        "input": 569,
+        "output": 400,
+        "pairs": 1,
+        "stress_input": 2197,
+        "stress_output": 1024
+      }
+    },
+    "prices": {
+      "gpt-5.4-2026-03-05": {
+        "stress_usd": 0.498785,
+        "usd": 0.1393775
+      },
+      "gpt-5.4-mini-2026-03-17": {
+        "stress_usd": 0.1496355,
+        "usd": 0.04181325
+      }
+    },
+    "stress_usd": 0.6484205,
+    "usd": 0.18119075
+  },
+  "study_id": "8aded81705925648fd4445060ac52dd37f846061715b797fa26ad3e210859841"
+}
