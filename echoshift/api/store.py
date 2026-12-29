@@ -287,6 +287,35 @@ class Store:
         with self.transaction() as db:
             return overview(self._header(db, owner, run_id))
 
+    def observations(self, owner, run_id):
+        """Read checkpoint inputs only. Blocked checks have no corresponding call."""
+        with self.transaction() as db:
+            self._owned(db, owner, run_id, ready=True)
+            rows = db.execute(
+                """SELECT r.data,c.data FROM results r
+                   LEFT JOIN calls c ON c.run_id=r.run_id AND c.request_id=r.request_id
+                   WHERE r.run_id=? ORDER BY r.id""",
+                (run_id,),
+            )
+            for grade, call in rows:
+                yield json.loads(grade), json.loads(call)["input_id"] if call else None
+
+    def transcript(self, owner, run_id, case_id):
+        with self.transaction() as db:
+            self._owned(db, owner, run_id, ready=True)
+            case = db.execute(
+                "SELECT data FROM cases WHERE run_id=? AND case_id=?", (run_id, case_id)
+            ).fetchone()
+            calls = db.execute(
+                "SELECT request_id,data FROM calls WHERE run_id=? AND case_id=?",
+                (run_id, case_id),
+            )
+            # Avoid sending the growing message prefix with every main turn.
+            return json.loads(case[0]), {
+                key: {k: v for k, v in json.loads(data).items() if k != "messages"}
+                for key, data in calls
+            }
+
     def records(self, owner, run_id, table, page: Page, *, errors_only=False):
         if table not in _TABLES:
             raise ValueError("invalid table")

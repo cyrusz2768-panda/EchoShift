@@ -93,6 +93,16 @@ class Health(Contract):
     status: Literal["ok"] = "ok"
 
 
+class Estimate(Contract):
+    total_samples: int
+    planned: int
+    call_budget: int
+    max_samples: int
+    max_calls: int
+    max_turns: int
+    within_budget: bool
+
+
 class Run(Contract):
     run_id: RunId
     status: Status
@@ -152,6 +162,29 @@ class Report(Contract):
     run_id: RunId
     conditions_id: str
     summary: Summary
+
+
+class Breakdown(Contract):
+    planned: int
+    metrics: Metrics
+
+
+class Probe(Contract):
+    request_id: RequestId
+    input_id: Optional[RequestId]
+    task: str
+    seed: int
+    length: int
+    distance: int
+    checkpoint: Checkpoint
+    question_turn: int
+    outcome: str
+    errors: list[str]
+
+
+class Analysis(Contract):
+    groups: dict[str, dict[str, Breakdown]]
+    probes: list[Probe]
 
 
 class Sample(Contract):
@@ -215,3 +248,9 @@ class Detail(Contract):
     result: Optional[Result]
     state: Optional[dict] = None
     cause: Optional[Call] = None
+
+
+class Timeline(Contract):
+    detail: Detail
+    question: str
+    turns: list[dict]

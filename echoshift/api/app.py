@@ -12,14 +12,18 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 
 from ..answer import strict_json
 from .config import Settings
+from .reports import analyze, timeline
 from .schemas import (
+    Analysis,
     APIError,
     Call,
     CreateRun,
     Detail,
     Error,
+    Estimate,
     Health,
     Page,
+    Plan,
     Report,
     RequestId,
     Result,
@@ -28,6 +32,7 @@ from .schemas import (
     RunId,
     Sample,
     Session,
+    Timeline,
 )
 from .service import RunService
 
@@ -162,6 +167,10 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
     def new_session() -> Session:
         return Session(token=store.session())
 
+    @app.post("/estimate")
+    def estimate(owner: Owner, body: Plan) -> Estimate:
+        return service.estimate(body.to_plan())
+
     @app.post("/runs", status_code=202)
     def submit(
         owner: Owner, body: CreateRun, x_paid_token: Annotated[str, Header()] = ""
@@ -188,6 +197,18 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
     @app.get("/runs/{run_id}/summary")
     def summary(owner: Owner, run_id: RunId) -> Report:
         return store.report(owner, run_id)
+
+    @app.get("/runs/{run_id}/analysis")
+    def analysis(owner: Owner, run_id: RunId) -> Analysis:
+        return analyze(store.observations(owner, run_id))
+
+    @app.get("/runs/{run_id}/timeline/{request_id}", response_model_exclude_unset=True)
+    def replay(owner: Owner, run_id: RunId, request_id: RequestId) -> Timeline:
+        detail = store.detail(owner, run_id, request_id)
+        if not detail["result"]:
+            raise APIError(404, "not_found")
+        case, calls = store.transcript(owner, run_id, detail["result"]["case_id"])
+        return timeline(detail, case, calls)
 
     @app.get("/runs/{run_id}/results")
     def results(

@@ -1,0 +1,54 @@
+name: echoshift
+x-local: &local
+  read_only: true
+  tmpfs:
+    - /tmp:mode=1777,size=128m
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  init: true
+
+services:
+  api:
+    <<: *local
+    build:
+      context: .
+      target: api
+    environment:
+      ECHOSHIFT_DATABASE: /data/echoshift.sqlite3
+      ECHOSHIFT_WORKERS: ${ECHOSHIFT_WORKERS:-2}
+      ECHOSHIFT_MAX_PENDING: ${ECHOSHIFT_MAX_PENDING:-16}
+      ECHOSHIFT_MAX_SAMPLES: ${ECHOSHIFT_MAX_SAMPLES:-100}
+      ECHOSHIFT_MAX_TURNS: ${ECHOSHIFT_MAX_TURNS:-48}
+      ECHOSHIFT_MAX_CALLS: ${ECHOSHIFT_MAX_CALLS:-500}
+    ports:
+      - "127.0.0.1:${ECHOSHIFT_API_PORT:-8000}:8000"
+    volumes:
+      - data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=3).read()"]
+      interval: 5s
+      timeout: 4s
+      retries: 8
+      start_period: 8s
+
+  ui:
+    <<: *local
+    build:
+      context: .
+      target: ui
+    environment:
+      ECHOSHIFT_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${ECHOSHIFT_UI_PORT:-8501}:8501"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3).read()"]
+      interval: 5s
+      timeout: 4s
+      retries: 8
+      start_period: 10s
+
+volumes:
+  data:
