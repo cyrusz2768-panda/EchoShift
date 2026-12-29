@@ -13,7 +13,7 @@ from ..models import ModelClient, ModelError, decode_escapes, sensitive
 from ..offline import MockModel
 from ..runner import RunPlan, iter_cases, summarize_run, trace_header
 from .config import Settings
-from .schemas import APIError, CreateRun, Summary
+from .schemas import APIError, CreateRun, Estimate, Summary
 from .store import Stopped, Store
 
 # Reject an entire observation before scoring or extending history. Redacting
@@ -96,16 +96,29 @@ class RunService:
                 for worker in workers:
                     worker.join()
 
+    def estimate(self, plan: RunPlan) -> Estimate:
+        cfg = self.settings
+        samples, calls = cost(plan)
+        return Estimate(
+            total_samples=samples,
+            planned=samples * len(plan.checkpoints),
+            call_budget=calls,
+            max_turns=cfg.max_turns,
+            max_samples=cfg.max_samples,
+            max_calls=cfg.max_calls,
+            within_budget=(
+                max(plan.lengths) <= cfg.max_turns
+                and (plan.context_turns or 0) <= cfg.max_turns
+                and samples <= cfg.max_samples
+                and calls <= cfg.max_calls
+            ),
+        )
+
     def submit(self, owner, request: CreateRun, authorization: str):
         cfg = self.settings
         plan = request.to_plan()
-        samples, calls = cost(plan)
-        if (
-            max(plan.lengths) > cfg.max_turns
-            or (plan.context_turns or 0) > cfg.max_turns
-            or samples > cfg.max_samples
-            or calls > cfg.max_calls
-        ):
+        estimate = self.estimate(plan)
+        if not estimate.within_budget:
             raise APIError(422, "budget_exceeded")
         if request.provider != "mock" and (
             not request.allow_paid
@@ -122,8 +135,8 @@ class RunService:
             plan,
             request.provider,
             request.scenario if request.provider == "mock" else None,
-            samples,
-            calls,
+            estimate.total_samples,
+            estimate.call_budget,
             cfg.max_pending,
         )
         with self.ready:

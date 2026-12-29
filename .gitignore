@@ -11,6 +11,7 @@ htmlcov/
 .DS_Store
 .env
 .env.*
+!.env.example
 *.trace.json
 *.results.json
 /traces/

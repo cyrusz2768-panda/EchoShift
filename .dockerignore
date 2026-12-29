@@ -1,0 +1,8 @@
+**
+!docker/requirements-api.txt
+!docker/requirements-ui.txt
+!echoshift/*.py
+!echoshift/api/*.py
+!echoshift/ui/*.py
+!echoshift/ui/style.css
+!.streamlit/config.toml
