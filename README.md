@@ -8,7 +8,21 @@
 
 EchoShift 用合成对话测试大语言模型能否**准确采纳用户的更正，同时保留仍然有效的信息**。它逐轮记录每条事实的变化，把模型回答与当轮有效的事实逐项比较。发现错误后，研究者可以回看用户最初说了什么、后来改了什么，以及模型从哪次回答开始出错。
 
-**M6 · 科研评测平台**　通过 Streamlit 配置实验、比较八项指标、并排回放 A/B 样本。FastAPI 在后台运行评测，SQLite 按会话保存进度和证据。评测范围限于当前对话，不含跨会话记忆、外部检索或模型训练。真实模型基线实验留到 M7。
+**M7.1 · 研究设计与离线验证**　[实验方案与预算](docs/m7.md) · [研究报告与英文摘要](docs/m7/report.md) · [配置](experiments/m7.json) · [复现](docs/m7/reproduce.md) · [逐条件计数](docs/m7/demo.csv)
+
+**真实模型尚未运行。** 以下图表和工作台示例均为离线模拟。评测范围限于当前对话，不含跨会话记忆、外部检索或模型训练。
+
+**In English**　EchoShift is a reproducible benchmark for selective fact updates in multi-turn Chinese dialogue. It pairs minimally different conversations, tracks each fact's validity over time and links errors to the evidence visible at the point of evaluation. The current release includes a study protocol and an offline validation. Real-model baselines are pending.
+
+## 研究问题
+
+同一次改期，只换掉课程名，助手还能同时答对两种情况吗？计划用 100 个匹配种子比较两个模型快照，要求每个种子的 A/B 两侧都完整正确。另行考察前缀长度、更正距离、提示策略和助手自己的历史回答。
+
+**为什么需要同时看多个指标？** 在离线演练中，截掉全部事实证据后，规则模拟器提交了格式正确的空数组。它没有误用旧值（0/6），也没有一次成功更新（0/6）。[查看失败案例和证据窗口](docs/m7/report.md#可复核的失败案例)。
+
+![离线模拟，两个规则模拟器的五任务指标以及长度、距离对照曲线](docs/m7/demo.svg)
+
+在仓库根目录运行 `python3 -m echoshift.study demo` 即可离线复现图表。完整计数与图表写入 `traces/m7/demo/`。计划与统计方法见 [M7.1](docs/m7.md)。
 
 ## 快速体验
 
@@ -332,6 +346,7 @@ M4 的 [Trace](echoshift/trace.py) 将主线快照存入 `cases`，将实际消�
 | 组件 | 首版职责 |
 | --- | --- |
 | Python 评测核心 | 加载用例、维护参考状态、调用模型、评分、导出和回放。支持离线模拟和授权后的真实模型调用。 |
+| [M7 研究工具](echoshift/study/) | 按实际生成的对话估算预算，离线运行实验矩阵，按种子配对复算并生成 CSV 和 SVG。 |
 | [FastAPI + SQLite](docs/m5.md) | 按会话管理后台任务，查询历史、结果与证据，支持取消、流式导出和删除。 |
 | [Streamlit](echoshift/ui/) | 选择场景与实验条件，对比指标，从错误记录展开到对应轮次。 |
 | [Docker Compose](compose.yaml) | 编排 API 与界面，持久化本地数据。 |
@@ -367,5 +382,6 @@ M4 的 [Trace](echoshift/trace.py) 将主线快照存入 `cases`，将实际消�
 | M3 · 自动评分 | [回答协议](echoshift/answer.py)、[逐字段评分](echoshift/scoring.py)与[批量评测](echoshift/eval.py) | **已完成** · 八项指标可复算，手算结果与自动评分一致，可回查错误依据。 |
 | M4 · 运行与追踪 | [模型适配器](echoshift/models.py)、[执行器](echoshift/runner.py)与 [Trace](echoshift/trace.py) | **已完成** · 无密钥可跑通评测，能重算指标、核对证据轮和检查分支隔离。 |
 | M5 · 服务与安全 | [FastAPI 后端](echoshift/api/)、SQLite、[安全与并发测试](tests/api/) | **已完成** · 跨会话访问被拒绝，服务重启后可查历史，删除后无法再检索或导出。 |
-| M6 · 可视化部署 | [Streamlit、Docker Compose 与使用说明](docs/m6.md) | **已实现，待验收** · 一条命令启动离线演示，从指标进入单条错误回放。 |
-| M7 · 基线实验 | 实验配置、对照曲线与分析报告 | 公开样本量、失败数、复现步骤和局限，明确区分演示与实测。 |
+| M6 · 可视化部署 | [Streamlit、Docker Compose 与使用说明](docs/m6.md) | **已完成** · 一条命令启动离线演示，从指标进入单条错误回放。 |
+| M7.1 · 研究设计 | [实验矩阵、模型选择与预算](docs/m7.md) | **已拟定，待确认** · 预先指定主终点、配对方法、样本规模和分阶段费用。 |
+| M7.2–M7.4 · 基线实验 | [离线验证与报告](docs/m7/report.md) | 离线流程已验证。真实小试、正式评测和实测结论待授权和采集。 |

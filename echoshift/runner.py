@@ -30,6 +30,11 @@ PROMPT = (
     "status 使用当前有效 active、历史 historical、已撤回 withdrawn、待确认 pending 或未提供 unknown。"
     "仅 active 和 historical 项必须另含 value。日期用月日，时长用小时。只列出用户询问的事项。"
 )
+PROMPTS = {
+    PROMPT_VERSION: PROMPT,
+    "exam-check-v1": PROMPT
+    + "回答前按对象和属性逐项核对最后有效状态，区分明确更正、撤回与尚未解决的冲突，保留未变事项。不要输出核对过程。",
+}
 CHECKPOINTS = ("before", "after", "final")
 Invoke = Callable[[tuple[Message, ...]], dict]
 
@@ -54,8 +59,11 @@ class RunPlan:
     checkpoints: tuple[str, ...] = ("final",)
     mode: str = "fixed"
     context_turns: Optional[int] = None
+    prompt_version: str = PROMPT_VERSION
 
     def __post_init__(self) -> None:
+        if self.prompt_version not in PROMPTS:
+            raise ValueError("unknown prompt")
         for name in ("seeds", "lengths", "distances", "tasks", "checkpoints"):
             values = getattr(self, name)
             if (
@@ -88,8 +96,11 @@ class RunPlan:
         )
 
     def export(self) -> dict:
+        # Preserve byte-for-byte replay of existing m4-v1 traces and M5 plans.
         return {
-            k: list(v) if isinstance(v, tuple) else v for k, v in asdict(self).items()
+            k: list(v) if isinstance(v, tuple) else v
+            for k, v in asdict(self).items()
+            if k != "prompt_version" or v != PROMPT_VERSION
         }
 
 
@@ -112,13 +123,14 @@ def _call(
     case_id: str,
     history: list[tuple[Message, ...]],
     user: str,
-    window: Optional[int],
+    plan: RunPlan,
     reference: Optional[dict] = None,
 ) -> dict:
     turn = len(history) + 1
+    window = plan.context_turns
     first = max(1, turn - window + 1) if window else 1
     messages = (
-        Message("system", PROMPT),
+        Message("system", PROMPTS[plan.prompt_version]),
         *(message for exchange in history[first - 1 :] for message in exchange),
         Message("user", user),
     )
@@ -244,9 +256,7 @@ def _run_case(
         turns.append(snapshot)
         exchange = (Message("user", turn.user_text),)
         if plan.mode == "interactive" and failed_at is None:
-            call = _call(
-                invoke, case.case_id, history, turn.user_text, plan.context_turns
-            )
+            call = _call(invoke, case.case_id, history, turn.user_text, plan)
             calls.append(call)
             snapshot["request_id"] = call["request_id"]
             if call["error"]:
@@ -266,7 +276,7 @@ def _run_case(
                     case.case_id,
                     history,
                     probe.turns[-1].user_text,
-                    plan.context_turns,
+                    plan,
                     reference,
                 )
                 calls.append(call)
@@ -334,7 +344,7 @@ def iter_cases(plan: RunPlan, invoke: Invoke) -> Iterator[tuple[dict, list, list
 def trace_header(plan: RunPlan, model: dict, run_id: str) -> dict:
     conditions = {
         "plan": plan.export(),
-        "prompt_version": PROMPT_VERSION,
+        "prompt_version": plan.prompt_version,
         "dataset_version": DATASET_VERSION,
         "eval_version": EVAL_VERSION,
         "trace_version": TRACE_VERSION,
@@ -344,7 +354,7 @@ def trace_header(plan: RunPlan, model: dict, run_id: str) -> dict:
     }
     return {
         **conditions,
-        "conditions_id": digest([conditions, PROMPT, settings]),
+        "conditions_id": digest([conditions, PROMPTS[plan.prompt_version], settings]),
         "run_id": run_id,
         "model": model,
     }

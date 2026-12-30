@@ -1,6 +1,5 @@
 """Admission, bounded background execution and publication of complete reports."""
 
-import re
 import secrets
 import sqlite3
 from contextlib import contextmanager
@@ -9,48 +8,13 @@ from itertools import product
 from threading import BoundedSemaphore, Condition, Event, Thread
 
 from ..chat import ChatCompletions
-from ..models import ModelClient, ModelError, decode_escapes, sensitive
+from ..guard import GuardedModel
+from ..models import ModelClient
 from ..offline import MockModel
 from ..runner import RunPlan, iter_cases, summarize_run, trace_header
 from .config import Settings
 from .schemas import APIError, CreateRun, Estimate, Summary
 from .store import Stopped, Store
-
-# Reject an entire observation before scoring or extending history. Redacting
-# already graded fields would break M4 checksums and change the replayed grade.
-_PRIVATE = re.compile(
-    r"""(?ix)
-    (?:api[_\s-]?key|authorization|password|passwd|secret|token|cookie|密码|密钥)
-    (?:["']|\s*[:=：]) | [\w.+-]{1,64}@[\w.-]+\.[a-z]{2,} | (?<!\d)1[3-9]\d{9}(?!\d)
-    | /(?:Users|home|private|tmp|var|etc|root|opt)/ | [a-z]:[\\/] | traceback\s*\(
-    """
-)
-
-
-class GuardedModel:
-    def __init__(self, adapter, paid_token):
-        self.adapter = adapter
-        self.config = adapter.config
-        self.paid_token = paid_token
-
-    def complete(self, messages):
-        reply = self.adapter.complete(messages)
-        for text in (reply.text, reply.refusal, reply.response_model):
-            if isinstance(text, str):
-                decoded = decode_escapes(text)
-                if (
-                    _PRIVATE.search(decoded)
-                    or sensitive(decoded)
-                    or (
-                        self.paid_token
-                        and any(
-                            self.paid_token.get_secret_value() in value
-                            for value in (text, decoded)
-                        )
-                    )
-                ):
-                    raise ModelError("sensitive_response")
-        return reply
 
 
 def cost(plan: RunPlan) -> tuple[int, int]:
