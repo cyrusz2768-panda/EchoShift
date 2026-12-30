@@ -350,7 +350,9 @@ def trace_header(plan: RunPlan, model: dict, run_id: str) -> dict:
         "trace_version": TRACE_VERSION,
     }
     settings = {
-        k: v for k, v in model.items() if k not in ("adapter", "name", "endpoint")
+        k: v
+        for k, v in model.items()
+        if k not in ("adapter", "name", "endpoint", "identity")
     }
     return {
         **conditions,
@@ -385,4 +387,6 @@ def run(plan: RunPlan = RunPlan(), model: Optional[ModelAdapter] = None) -> dict
     config = asdict(model.config)
     ModelConfig(**config)
     public = {"adapter": type(model).__name__, **config}
+    if public["adapter"] == "Ollama":
+        public.update(model.metadata)
     return execute(plan, public, ModelClient(model).invoke, uuid4().hex)

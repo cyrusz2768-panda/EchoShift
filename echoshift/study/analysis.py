@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 
 from ..models import USAGE_KEYS
 from ..scoring import ratio
-from .design import MOCKS, MODELS, TASKS, jobs, study_id
+from .design import TASKS, jobs, models_for, study_id
 from .journal import collect_pair
 from .stats import compare, summarize_blocks
 
@@ -148,7 +148,7 @@ def _contrasts(cfg, arms, infer):
 
 def report(db, cfg, phase):
     """Replay from the journal. Never infer on a partial or selected subset."""
-    models = MOCKS if phase == "demo" else MODELS
+    models = models_for(cfg, phase)
     metadata = {model: _empty() for model in models}
     groups = {model: defaultdict(dict) for model in models}
     for job in jobs(cfg, phase):
@@ -169,6 +169,7 @@ def report(db, cfg, phase):
     infer = phase == "main" and verified
     result = {
         "study_id": study_id(cfg),
+        "protocol": cfg["version"],
         "phase": phase,
         "inference": infer,
         "models": {},
@@ -179,6 +180,9 @@ def report(db, cfg, phase):
         result["models"][model] = {
             **metadata[model],
             "baseline": _group(cfg, [arms[k] for k in TASKS], infer),
+            "all_conditions": _group(cfg, list(arms.values()), False)
+            if phase == "pilot"
+            else None,
             "cells": cells,
             "contrasts": _contrasts(cfg, arms, infer),
         }

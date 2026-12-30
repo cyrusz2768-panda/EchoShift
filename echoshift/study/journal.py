@@ -12,9 +12,10 @@ from ..chat import ChatCompletions
 from ..guard import GuardedModel
 from ..models import ModelClient, ModelConfig, sensitive
 from ..offline import MockModel
+from ..ollama import VERSION, Ollama, profile
 from ..runner import canonical, digest, execute
-from ..trace import recorded_reply
-from .design import MOCKS, MODELS, Job, included, pair_plan, seeds, study_id
+from ..trace import recorded_reply, replay_trace
+from .design import Job, included, models_for, pair_plan, seeds, study_id
 
 
 @contextmanager
@@ -94,14 +95,14 @@ def collect_pair(db, cfg, job: Job, adapter=None):
     """Replay a complete pair, or continue from the last committed M4 reply.
 
     The caller owns authorization and budget admission. No adapter is created
-    on the reporting path. M7's CLI only supplies offline MockModel instances.
+    on the reporting path. Local collection cannot instantiate a cloud client.
     """
     binding = db.execute("SELECT binding FROM study").fetchone()
     pool = seeds(cfg, job.phase)
     cell = cfg["cells"][job.cell]
     if (
         binding != (digest([job.phase, study_id(cfg)]),)
-        or job.model not in (MOCKS if job.phase == "demo" else MODELS)
+        or job.model not in models_for(cfg, job.phase)
         or job.seed not in pool
         or not included(cfg, job.phase, pool.index(job.seed), cell)
         or job.plan != pair_plan(cell, job.seed)
@@ -109,7 +110,17 @@ def collect_pair(db, cfg, job: Job, adapter=None):
         raise ValueError("unexpected job")
     config = ModelConfig(name=job.model, **cfg["settings"])
     kind = MockModel if job.phase == "demo" else ChatCompletions
-    public = {"adapter": kind.__name__, **asdict(config)}
+    metadata = {}
+    if cfg["version"] == VERSION:
+        kind = Ollama
+        metadata = profile(cfg, job.model)
+        if adapter is not None and (
+            job.phase not in ("compat", "pilot")
+            or type(adapter) is not Ollama
+            or adapter.metadata != metadata
+        ):
+            raise ValueError("local model identity mismatch")
+    public = {"adapter": kind.__name__, **asdict(config), **metadata}
     key = job.key
     invoke = None
     if adapter is not None:
@@ -142,6 +153,8 @@ def collect_pair(db, cfg, job: Job, adapter=None):
         )
 
     trace = execute(job.plan, public, observed, run_id)
+    if metadata:
+        replay_trace(trace)
     count = db.execute("SELECT count(*) FROM calls WHERE job=?", (key,)).fetchone()[0]
     if position != count or (checksum and checksum != trace["checksum"]):
         raise ValueError("trace does not match collected data")

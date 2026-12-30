@@ -65,6 +65,7 @@ def recorded_reply(call: dict, config: ModelConfig) -> dict:
             call["refusal"],
             call["finish_reason"],
             call["response_model"],
+            call.get("runtime"),
         )
         response = checked_reply(reply, config.max_response_bytes)
     return {
@@ -92,7 +93,14 @@ def replay_trace(trace: dict) -> dict:
             or sensitive(adapter)
         ):
             raise ValueError("invalid adapter")
+        local = {}
+        if adapter == "Ollama":
+            from .ollama import encoded, request_body, sha, validate_profile
+
+            local = {k: model.pop(k) for k in ("identity", "ollama")}
         config = ModelConfig(**model)
+        if local:
+            validate_profile(config, local)
         run_id = UUID(record["run_id"]).hex
         calls = iter(record["calls"])
 
@@ -100,9 +108,21 @@ def replay_trace(trace: dict) -> dict:
             call = next(calls, None)
             if call is None or call["messages"] != [asdict(m) for m in messages]:
                 raise ValueError("unexpected input")
+            if (
+                local
+                and not call["error"]
+                and (
+                    call["runtime"]["body_sha256"]
+                    != sha(encoded(request_body(config, local, messages)))
+                    or call["response_model"] != config.name
+                )
+            ):
+                raise ValueError("unexpected local input or model")
             return recorded_reply(call, config)
 
-        rebuilt = execute(plan, {"adapter": adapter, **asdict(config)}, observe, run_id)
+        rebuilt = execute(
+            plan, {"adapter": adapter, **asdict(config), **local}, observe, run_id
+        )
         if rebuilt["checksum"] != checksum:
             raise ValueError("trace does not match regenerated run")
         return rebuilt

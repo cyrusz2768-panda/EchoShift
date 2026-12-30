@@ -100,6 +100,7 @@ class Reply:
     refusal: Optional[str] = None
     finish_reason: Optional[str] = None
     response_model: Optional[str] = None
+    runtime: Optional[dict] = None
 
 
 class ModelAdapter(Protocol):
@@ -173,13 +174,34 @@ def checked_reply(reply: Reply, limit: int) -> dict:
     name = reply.response_model
     if not isinstance(name, str) or not _MODEL_NAME.fullmatch(name) or sensitive(name):
         name = None
-    return {
+    result = {
         "raw_answer": reply.text,
         "response_model": name,
         "refusal": reply.refusal,
         "finish_reason": finish,
         "usage": usage or None,
     }
+    if reply.runtime is not None:
+        numbers = {
+            "total_duration",
+            "load_duration",
+            "prompt_eval_duration",
+            "eval_duration",
+            "size",
+            "size_vram",
+        }
+        if (
+            not isinstance(reply.runtime, dict)
+            or set(reply.runtime) != numbers | {"body_sha256"}
+            or not re.fullmatch("[0-9a-f]{64}", str(reply.runtime["body_sha256"]))
+            or any(
+                type(reply.runtime[k]) is not int or not 0 <= reply.runtime[k] < 2**63
+                for k in numbers
+            )
+        ):
+            raise ModelError("invalid_response")
+        result["runtime"] = dict(reply.runtime)
+    return result
 
 
 def _attempt(
