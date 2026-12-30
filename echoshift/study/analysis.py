@@ -90,14 +90,14 @@ def _group(cfg, arms, infer):
     seeds = sorted(arms[0])
     if any(arm.keys() != arms[0].keys() for arm in arms):
         raise ValueError("unbalanced block")
-    blocks, evidence = [], defaultdict(list)
+    blocks, evidence = [], defaultdict(lambda: defaultdict(list))
     labels, outcomes, change = Counter(), Counter(), Counter()
     examples = {}
     for seed in seeds:
         blocks.append([arm[seed]["metrics"] for arm in arms])
         for arm in arms:
             pair = arm[seed]
-            evidence[pair["evidence"]].append([pair["metrics"]])
+            evidence[pair["evidence"]][seed].append(pair["metrics"])
             change.update(pair["change"])
             labels.update(pair["labels"])
             outcomes.update(pair["outcomes"])
@@ -108,7 +108,10 @@ def _group(cfg, arms, infer):
         "planned": sum(outcomes.values()),
         "metrics": summarize_blocks(cfg, blocks, infer),
         "by_evidence": {
-            k: {"pairs": len(v), "metrics": summarize_blocks(cfg, v, False)}
+            k: {
+                "pairs": sum(map(len, v.values())),
+                "metrics": summarize_blocks(cfg, list(v.values()), False),
+            }
             for k, v in evidence.items()
         },
         "change_visible": change,

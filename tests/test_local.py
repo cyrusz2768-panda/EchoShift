@@ -1,5 +1,6 @@
 """Offline contract tests. All model replies here are synthetic transport fixtures."""
 
+import csv
 import json
 import os
 import unittest
@@ -15,6 +16,7 @@ from echoshift.offline import MockModel
 from echoshift.ollama import SCHEMA, TAGS, Ollama, _api, encoded, sha, verify_weights
 from echoshift.runner import PROMPT, digest, run
 from echoshift.study.design import LOCAL_CONFIG, jobs, load_config, study_id
+from echoshift.study.figures import LABELS
 from echoshift.study.forecast import power, project
 from echoshift.study.journal import collect_pair, journal
 from echoshift.study.local import analyze, collect, main
@@ -366,6 +368,53 @@ class LocalTests(unittest.TestCase):
         self.assertNotIn("p_exact", data["primary"])
         self.assertNotIn("raw_answer", json.dumps(data))
         self.assertEqual(data["models"][TAGS[1]]["all_conditions"]["planned"], 30)
+        strata = data["models"][TAGS[1]]["all_conditions"]["by_evidence"]
+        self.assertEqual(strata["visible"]["pairs"], 13)
+        self.assertEqual(strata["hidden"]["pairs"], 2)
+        for stratum in strata.values():
+            for m in stratum["metrics"].values():
+                self.assertEqual(m["contributing_seeds"], int(m["denominator"] > 0))
         files = list((self.root / "pilot").glob("*.trace.json"))
         self.assertEqual(len(files), 30)
         self.assertEqual(load_trace(files[0])["model"]["adapter"], "Ollama")
+
+
+class PublishedPilotTests(unittest.TestCase):
+    """Check the public aggregates without the private database or an Ollama server."""
+
+    def test_registered_counts_and_missing_denominators(self):
+        cfg = load_config(LOCAL_CONFIG)
+        folder = Path("docs/m7/local")
+        raw = (folder / "pilot.json").read_text(encoding="utf-8")
+        for key in ("raw_answer", "messages", "request_id", "run_id", "p_exact"):
+            self.assertNotIn(f'"{key}"', raw)
+        data = json.loads(raw)
+        self.assertEqual(data["study_id"], study_id(cfg))
+        self.assertEqual(data["seeds"], [901])
+        self.assertFalse(data["inference"])
+        self.assertEqual(set(data["models"]), set(TAGS))
+        with (folder / "counts.csv").open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        cells = {job.cell for job in jobs(cfg, "pilot")}
+        expected = {
+            (tag, cell, metric)
+            for tag in TAGS
+            for cell in cells | {"baseline", "all_conditions"}
+            for metric in LABELS
+        }
+        for row in rows:
+            tag, cell, metric = row["model"], row["cell"], row["metric"]
+            expected.remove((tag, cell, metric))
+            self.assertEqual(row["seeds"], "1")
+            self.assertFalse(row["low95"] or row["high95"])
+            x, n = int(row["numerator"]), int(row["denominator"])
+            self.assertTrue(0 <= x <= n)
+            self.assertEqual(row["rate"], str(x / n) if n else "")
+            if cell not in cells:
+                m = data["models"][tag][cell]["metrics"][metric]
+                self.assertEqual((x, n), (m["numerator"], m["denominator"]))
+        self.assertFalse(expected)
+        self.assertEqual(
+            data["plans"]["100"]["calls"],
+            project(data, data["storage_bytes"])[100]["calls"],
+        )

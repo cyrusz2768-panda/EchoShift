@@ -8,11 +8,13 @@
 
 EchoShift 用合成对话测试大语言模型能否**准确采纳用户的更正，同时保留仍然有效的信息**。它逐轮记录每条事实的变化，把模型回答与当轮有效的事实逐项比较。发现错误后，研究者可以回看用户最初说了什么、后来改了什么，以及模型从哪次回答开始出错。
 
-**M7.1 · 研究设计与离线验证**　[实验方案与预算](docs/m7.md) · [研究报告与英文摘要](docs/m7/report.md) · [配置](experiments/m7.json) · [复现](docs/m7/reproduce.md) · [逐条件计数](docs/m7/demo.csv)
+**M7.2 · 本地真实小试**　[研究报告与英文摘要](docs/m7/local-report.md) · [复现](docs/m7/local.md) · [配置](experiments/m7-local.json) · [逐条件计数](docs/m7/local/counts.csv) · [脱敏汇总](docs/m7/local/pilot.json)
 
-**真实模型尚未运行。** 以下图表和工作台示例均为离线模拟。评测范围限于当前对话，不含跨会话记忆、外部检索或模型训练。
+Apple M1 上串行运行 Qwen2.5 Q4_K_M，单个种子、30 对、80 次推理，模型 API 费用 0 元。0.5B 的 30 份检查回答都在 512 token 处截断。1.5B 有 28/30 份可评分，均存在事实或状态错误。**暂不扩大实验。** 一侧没有可评分的事实，无法据此比较模型记忆能力。下方工作台与演示图使用离线模拟数据。
 
-**In English**　EchoShift is a reproducible benchmark for selective fact updates in multi-turn Chinese dialogue. It pairs minimally different conversations, tracks each fact's validity over time and links errors to the evidence visible at the point of evaluation. The current release includes a study protocol and an offline validation. Real-model baselines are pending.
+**M7.1 · 研究设计与离线验证**　[云端方案与预算](docs/m7.md) · [离线报告](docs/m7/report.md) · [配置](experiments/m7.json) · [复现](docs/m7/reproduce.md) · [模拟计数](docs/m7/demo.csv)
+
+**In English**　EchoShift is a reproducible benchmark for selective fact updates in multi-turn Chinese dialogue. It pairs minimally different conversations, tracks each fact's validity over time and links errors to the evidence visible at the point of evaluation. A single-seed local Qwen2.5 pilot revealed extensive output truncation. Formal model comparisons remain on hold.
 
 ## 研究问题
 
@@ -355,7 +357,7 @@ M4 的 [Trace](echoshift/trace.py) 将主线快照存入 `cases`，将实际消�
 
 - **合成数据**　使用虚构人物、课程与安排，不采集私人聊天。离线演示无需 API 密钥。
 - **会话隔离**　每次运行的每侧样本独立构造上下文。模型只收到公开提示与可见对话。编号、参考状态和评分留在评测端。
-- **密钥与记录**　真实适配器只从 `ECHOSHIFT_API_KEY` 读取密钥。疑似密钥回显按失败隔离。Trace 含对话全文与评测端标注，请留在本地，不要作为模型输入或提交到 Git。
+- **密钥与记录**　云端适配器只从 `ECHOSHIFT_API_KEY` 读取密钥。本地 Ollama 使用独立的无密钥环境和回环接口。疑似密钥回显按失败隔离。Trace 含对话全文与评测端标注，请留在本地，不要作为模型输入或提交到 Git。
 - **服务边界**　API 只接受合成计划与可信提供商别名。查询、取消、导出和删除均检查运行归属。敏感回复在评分前隔离。按运行删除会级联清理服务端记录，无法撤回已下载的文件、备份或已发送到外部的数据。
 
 ## 对照实验
@@ -383,5 +385,6 @@ M4 的 [Trace](echoshift/trace.py) 将主线快照存入 `cases`，将实际消�
 | M4 · 运行与追踪 | [模型适配器](echoshift/models.py)、[执行器](echoshift/runner.py)与 [Trace](echoshift/trace.py) | **已完成** · 无密钥可跑通评测，能重算指标、核对证据轮和检查分支隔离。 |
 | M5 · 服务与安全 | [FastAPI 后端](echoshift/api/)、SQLite、[安全与并发测试](tests/api/) | **已完成** · 跨会话访问被拒绝，服务重启后可查历史，删除后无法再检索或导出。 |
 | M6 · 可视化部署 | [Streamlit、Docker Compose 与使用说明](docs/m6.md) | **已完成** · 一条命令启动离线演示，从指标进入单条错误回放。 |
-| M7.1 · 研究设计 | [实验矩阵、模型选择与预算](docs/m7.md) | **已拟定，待确认** · 预先指定主终点、配对方法、样本规模和分阶段费用。 |
-| M7.2–M7.4 · 基线实验 | [离线验证与报告](docs/m7/report.md) | 离线流程已验证。真实小试、正式评测和实测结论待授权和采集。 |
+| M7.1 · 研究设计 | [实验矩阵、模型选择与预算](docs/m7.md) | 已完成设计与离线验证。云端实验未运行。 |
+| M7.2 · 真实本地小试 | [Qwen2.5 结果与限制](docs/m7/local-report.md) | 完成兼容性与种子 901 小试。需解决输出截断再评估正式采集。 |
+| M7.3–M7.4 · 正式分析与展示 | [后续规模评估](docs/m7/local-report.md#后续规模评估) | 暂未启动正式实验。 |
