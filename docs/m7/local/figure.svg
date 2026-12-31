@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 790" width="1080" height="790" role="img">
+<title>EchoShift · 本地小试 · 单种子 · 禁止推断 · 五任务与两项受控比较</title>
+<rect width="1080" height="790" fill="#fff"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<text x="40" y="44" text-anchor="start" fill="#142d45" font-size="25" font-weight="700">EchoShift   /   更正后，哪些事实仍然有效？</text>
+<text x="1040" y="43" text-anchor="end" fill="#b44a18" font-size="19" font-weight="700">本地小试 · 单种子 · 禁止推断</text>
+<text x="40" y="81" text-anchor="start" fill="#486278" font-size="16" font-weight="400">五类任务合计    ·    每策略 1 个种子，5 对    ·    24 轮，距离 8，Fixed，完整证据</text>
+<text x="245" y="122" text-anchor="start" fill="#00766e" font-size="18" font-weight="700">qwen2.5:0.5b</text>
+<text x="40" y="158" text-anchor="start" fill="#142d45" font-size="16" font-weight="400">信息保留率 ↑</text>
+<line x1="245" y1="153" x2="435" y2="153" stroke="#dce6ed" stroke-width="9" stroke-dasharray="none"/>
+<text x="625" y="158" text-anchor="end" fill="#00766e" font-size="16" font-weight="600">N/A</text>
+<text x="40" y="195" text-anchor="start" fill="#142d45" font-size="16" font-weight="400">更新成功率 ↑</text>
+<line x1="245" y1="190" x2="435" y2="190" stroke="#dce6ed" stroke-width="9" stroke-dasharray="none"/>
+<text x="625" y="195" text-anchor="end" fill="#00766e" font-size="16" font-weight="600">N/A</text>
+<text x="40" y="232" text-anchor="start" fill="#142d45" font-size="16" font-weight="400">旧信息误用率 ↓</text>
+<line x1="245" y1="227" x2="435" y2="227" stroke="#dce6ed" stroke-width="9" stroke-dasharray="none"/>
+<text x="625" y="232" text-anchor="end" fill="#00766e" font-size="16" font-weight="600">N/A</text>
+<text x="40" y="269" text-anchor="start" fill="#142d45" font-size="16" font-weight="400">虚构信息率 ↓</text>
+<line x1="245" y1="264" x2="435" y2="264" stroke="#dce6ed" stroke-width="9" stroke-dasharray="none"/>
+<text x="625" y="269" text-anchor="end" fill="#00766e" font-size="16" font-weight="600">N/A</text>
+<text x="40" y="306" text-anchor="start" fill="#142d45" font-size="16" font-weight="400">删除遵守率 ↑</text>
+<line x1="245" y1="301" x2="435" y2="301" stroke="#dce6ed" stroke-width="9" stroke-dasharray="none"/>
+<text x="625" y="306" text-anchor="end" fill="#00766e" font-size="16" font-weight="600">N/A</text>
+<text x="40" y="343" text-anchor="start" fill="#142d45" font-size="16" font-weight="400">冲突处理正确率 ↑</text>
+<line x1="245" y1="338" x2="435" y2="338" stroke="#dce6ed" stroke-width="9" stroke-dasharray="none"/>
+<text x="625" y="343" text-anchor="end" fill="#00766e" font-size="16" font-weight="600">N/A</text>
+<text x="40" y="380" text-anchor="start" fill="#142d45" font-size="16" font-weight="400">有效作答覆盖率 ↑</text>
+<line x1="245" y1="375" x2="435" y2="375" stroke="#dce6ed" stroke-width="9" stroke-dasharray="none"/>
+<line x1="245" y1="375" x2="245.0" y2="375" stroke="#00766e" stroke-width="9" stroke-dasharray="none"/>
+<text x="625" y="380" text-anchor="end" fill="#00766e" font-size="16" font-weight="600">0.0%   0/10</text>
+<text x="40" y="417" text-anchor="start" fill="#142d45" font-size="16" font-weight="400">成对通过率 ↑</text>
+<line x1="245" y1="412" x2="435" y2="412" stroke="#dce6ed" stroke-width="9" stroke-dasharray="none"/>
+<line x1="245" y1="412" x2="245.0" y2="412" stroke="#00766e" stroke-width="9" stroke-dasharray="none"/>
+<text x="625" y="417" text-anchor="end" fill="#00766e" font-size="16" font-weight="600">0.0%   0/5</text>
+<text x="655" y="122" text-anchor="start" fill="#b44a18" font-size="18" font-weight="700">qwen2.5:1.5b</text>
+<line x1="655" y1="153" x2="845" y2="153" stroke="#dce6ed" stroke-width="9" stroke-dasharray="none"/>
+<line x1="655" y1="153" x2="655.0" y2="153" stroke="#b44a18" stroke-width="9" stroke-dasharray="none"/>
+<text x="1035" y="158" text-anchor="end" fill="#b44a18" font-size="16" font-weight="600">0.0%   0/35</text>
+<line x1="655" y1="190" x2="845" y2="190" stroke="#dce6ed" stroke-width="9" stroke-dasharray="none"/>
+<line x1="655" y1="190" x2="655.0" y2="190" stroke="#b44a18" stroke-width="9" stroke-dasharray="none"/>
+<text x="1035" y="195" text-anchor="end" fill="#b44a18" font-size="16" font-weight="600">0.0%   0/3</text>
+<line x1="655" y1="227" x2="845" y2="227" stroke="#dce6ed" stroke-width="9" stroke-dasharray="none"/>
+<line x1="655" y1="227" x2="655.0" y2="227" stroke="#b44a18" stroke-width="9" stroke-dasharray="none"/>
+<text x="1035" y="232" text-anchor="end" fill="#b44a18" font-size="16" font-weight="600">0.0%   0/7</text>
+<line x1="655" y1="264" x2="845" y2="264" stroke="#dce6ed" stroke-width="9" stroke-dasharray="none"/>
+<text x="1035" y="269" text-anchor="end" fill="#b44a18" font-size="16" font-weight="600">N/A</text>
+<line x1="655" y1="301" x2="845" y2="301" stroke="#dce6ed" stroke-width="9" stroke-dasharray="none"/>
+<line x1="655" y1="301" x2="845.0" y2="301" stroke="#b44a18" stroke-width="9" stroke-dasharray="none"/>
+<text x="1035" y="306" text-anchor="end" fill="#b44a18" font-size="16" font-weight="600">100.0%   2/2</text>
+<line x1="655" y1="338" x2="845" y2="338" stroke="#dce6ed" stroke-width="9" stroke-dasharray="none"/>
+<line x1="655" y1="338" x2="655.0" y2="338" stroke="#b44a18" stroke-width="9" stroke-dasharray="none"/>
+<text x="1035" y="343" text-anchor="end" fill="#b44a18" font-size="16" font-weight="600">0.0%   0/2</text>
+<line x1="655" y1="375" x2="845" y2="375" stroke="#dce6ed" stroke-width="9" stroke-dasharray="none"/>
+<line x1="655" y1="375" x2="845.0" y2="375" stroke="#b44a18" stroke-width="9" stroke-dasharray="none"/>
+<text x="1035" y="380" text-anchor="end" fill="#b44a18" font-size="16" font-weight="600">100.0%   10/10</text>
+<line x1="655" y1="412" x2="845" y2="412" stroke="#dce6ed" stroke-width="9" stroke-dasharray="none"/>
+<line x1="655" y1="412" x2="655.0" y2="412" stroke="#b44a18" stroke-width="9" stroke-dasharray="none"/>
+<text x="1035" y="417" text-anchor="end" fill="#b44a18" font-size="16" font-weight="600">0.0%   0/5</text>
+<line x1="40" y1="443" x2="1040" y2="443" stroke="#dce6ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="40" y="484" text-anchor="start" fill="#142d45" font-size="19" font-weight="700">对话轮数与信息保留率   /   距离 1</text>
+<line x1="106" y1="661.0" x2="486" y2="661.0" stroke="#dce6ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="94" y="666.0" text-anchor="end" fill="#486278" font-size="14" font-weight="400">0%</text>
+<line x1="106" y1="591.0" x2="486" y2="591.0" stroke="#dce6ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="94" y="596.0" text-anchor="end" fill="#486278" font-size="14" font-weight="400">50%</text>
+<line x1="106" y1="521.0" x2="486" y2="521.0" stroke="#dce6ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="94" y="526.0" text-anchor="end" fill="#486278" font-size="14" font-weight="400">100%</text>
+<text x="106.0" y="690" text-anchor="middle" fill="#486278" font-size="15" font-weight="400">6</text>
+<text x="160.29" y="690" text-anchor="middle" fill="#486278" font-size="15" font-weight="400">12</text>
+<text x="268.86" y="690" text-anchor="middle" fill="#486278" font-size="15" font-weight="400">24</text>
+<text x="486.0" y="690" text-anchor="middle" fill="#486278" font-size="15" font-weight="400">48</text>
+<rect x="102.0" y="657.0" width="8" height="8" fill="#b44a18"/>
+<line x1="106.0" y1="661.0" x2="160.29" y2="661.0" stroke="#b44a18" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="156.29" y="657.0" width="8" height="8" fill="#b44a18"/>
+<line x1="160.29" y1="661.0" x2="268.86" y2="661.0" stroke="#b44a18" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="264.86" y="657.0" width="8" height="8" fill="#b44a18"/>
+<line x1="268.86" y1="661.0" x2="486.0" y2="661.0" stroke="#b44a18" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="482.0" y="657.0" width="8" height="8" fill="#b44a18"/>
+<text x="567" y="484" text-anchor="start" fill="#142d45" font-size="19" font-weight="700">更正距离与旧信息误用率   /   24 轮</text>
+<line x1="633" y1="661.0" x2="1013" y2="661.0" stroke="#dce6ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="621" y="666.0" text-anchor="end" fill="#486278" font-size="14" font-weight="400">0%</text>
+<line x1="633" y1="591.0" x2="1013" y2="591.0" stroke="#dce6ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="621" y="596.0" text-anchor="end" fill="#486278" font-size="14" font-weight="400">50%</text>
+<line x1="633" y1="521.0" x2="1013" y2="521.0" stroke="#dce6ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="621" y="526.0" text-anchor="end" fill="#486278" font-size="14" font-weight="400">100%</text>
+<text x="633.0" y="690" text-anchor="middle" fill="#486278" font-size="15" font-weight="400">1</text>
+<text x="709.0" y="690" text-anchor="middle" fill="#486278" font-size="15" font-weight="400">4</text>
+<text x="810.33" y="690" text-anchor="middle" fill="#486278" font-size="15" font-weight="400">8</text>
+<text x="1013.0" y="690" text-anchor="middle" fill="#486278" font-size="15" font-weight="400">16</text>
+<rect x="629.0" y="657.0" width="8" height="8" fill="#b44a18"/>
+<line x1="633.0" y1="661.0" x2="709.0" y2="661.0" stroke="#b44a18" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="705.0" y="657.0" width="8" height="8" fill="#b44a18"/>
+<line x1="709.0" y1="661.0" x2="810.33" y2="661.0" stroke="#b44a18" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="806.33" y="657.0" width="8" height="8" fill="#b44a18"/>
+<line x1="810.33" y1="661.0" x2="1013.0" y2="661.0" stroke="#b44a18" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="1009.0" y="657.0" width="8" height="8" fill="#b44a18"/>
+<text x="40" y="734" text-anchor="start" fill="#486278" font-size="15" font-weight="400">仅修改任务   ·   横轴单位为轮   ·   左列策略用圆点实线，右列用方点虚线   ·   重合表示比率相同，缺值断线</text>
+<text x="40" y="762" text-anchor="start" fill="#486278" font-size="15" font-weight="400">各点原始分子、分母和可用区间见配套 CSV。五任务合计与曲线共用部分样本。</text>
+</g>
+</svg>

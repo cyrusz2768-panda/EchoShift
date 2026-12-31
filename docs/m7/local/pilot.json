@@ -1,0 +1,1257 @@
+{
+  "inference": false,
+  "models": {
+    "qwen2.5:0.5b": {
+      "all_conditions": {
+        "by_evidence": {
+          "hidden": {
+            "metrics": {
+              "conflict_accuracy": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "deletion_compliance": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "hallucination": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "pair_pass": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 2,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "retention": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "stale_misuse": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "update_success": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "valid_coverage": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 4,
+                "numerator": 0,
+                "rate": 0.0
+              }
+            },
+            "pairs": 2
+          },
+          "visible": {
+            "metrics": {
+              "conflict_accuracy": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "deletion_compliance": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "hallucination": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "pair_pass": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 13,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "retention": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "stale_misuse": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "update_success": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "valid_coverage": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 26,
+                "numerator": 0,
+                "rate": 0.0
+              }
+            },
+            "pairs": 13
+          }
+        },
+        "change_visible": {
+          "hidden": 2,
+          "visible": 28
+        },
+        "error_labels": {},
+        "first_failures": {
+          "output_truncated": {
+            "cell": "check",
+            "seed": 901,
+            "side": "A"
+          }
+        },
+        "metrics": {
+          "conflict_accuracy": {
+            "ci95": null,
+            "contributing_seeds": 0,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "deletion_compliance": {
+            "ci95": null,
+            "contributing_seeds": 0,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "hallucination": {
+            "ci95": null,
+            "contributing_seeds": 0,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "pair_pass": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 15,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "retention": {
+            "ci95": null,
+            "contributing_seeds": 0,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "stale_misuse": {
+            "ci95": null,
+            "contributing_seeds": 0,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "update_success": {
+            "ci95": null,
+            "contributing_seeds": 0,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "valid_coverage": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 30,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "outcomes": {
+          "output_truncated": 30
+        },
+        "planned": 30,
+        "seeds": 1
+      },
+      "baseline": {
+        "by_evidence": {
+          "visible": {
+            "metrics": {
+              "conflict_accuracy": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "deletion_compliance": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "hallucination": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "pair_pass": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "retention": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "stale_misuse": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "update_success": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "valid_coverage": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 10,
+                "numerator": 0,
+                "rate": 0.0
+              }
+            },
+            "pairs": 5
+          }
+        },
+        "change_visible": {
+          "visible": 10
+        },
+        "error_labels": {},
+        "first_failures": {
+          "output_truncated": {
+            "cell": "anchor",
+            "seed": 901,
+            "side": "A"
+          }
+        },
+        "metrics": {
+          "conflict_accuracy": {
+            "ci95": null,
+            "contributing_seeds": 0,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "deletion_compliance": {
+            "ci95": null,
+            "contributing_seeds": 0,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "hallucination": {
+            "ci95": null,
+            "contributing_seeds": 0,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "pair_pass": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 5,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "retention": {
+            "ci95": null,
+            "contributing_seeds": 0,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "stale_misuse": {
+            "ci95": null,
+            "contributing_seeds": 0,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "update_success": {
+            "ci95": null,
+            "contributing_seeds": 0,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "valid_coverage": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 10,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "outcomes": {
+          "output_truncated": 10
+        },
+        "planned": 10,
+        "seeds": 1
+      },
+      "call_errors": {},
+      "calls": 40,
+      "contrasts": {
+        "check_minus_anchor": {
+          "both_pairs_valid": 0,
+          "ci95": null,
+          "coverage": [
+            {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          ],
+          "difference": null,
+          "left": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "metric": "update_success",
+          "right": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "seeds": 1
+        },
+        "check_minus_anchor_pass": {
+          "both_pairs_valid": 0,
+          "ci95": null,
+          "coverage": [
+            {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          ],
+          "difference": 0.0,
+          "left": {
+            "denominator": 1,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "left_only": 0,
+          "metric": "pair_pass",
+          "right": {
+            "denominator": 1,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "right_only": 0,
+          "seeds": 1
+        },
+        "gap16_minus_near": {
+          "both_pairs_valid": 0,
+          "ci95": null,
+          "coverage": [
+            {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          ],
+          "difference": null,
+          "left": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "metric": "stale_misuse",
+          "right": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "seeds": 1
+        },
+        "interactive_minus_short": {
+          "both_pairs_valid": 0,
+          "ci95": null,
+          "coverage": [
+            {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          ],
+          "difference": 0.0,
+          "left": {
+            "denominator": 1,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "left_only": 0,
+          "metric": "pair_pass",
+          "right": {
+            "denominator": 1,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "right_only": 0,
+          "seeds": 1
+        },
+        "long_minus_short": {
+          "both_pairs_valid": 0,
+          "ci95": null,
+          "coverage": [
+            {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          ],
+          "difference": null,
+          "left": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "metric": "retention",
+          "right": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "seeds": 1
+        }
+      },
+      "telemetry": {
+        "duration_ns": {
+          "eval_duration": 178515105000,
+          "load_duration": 1093744748,
+          "prompt_eval_duration": 3627508000,
+          "total_duration": 183531230954
+        },
+        "max_tokens_per_call": 1180,
+        "mean_ms": 4596.063575,
+        "observed_calls": 40,
+        "pairs_seconds": {
+          "addition": 11.584192999999999,
+          "anchor": 11.790429,
+          "check": 12.982787,
+          "conflict": 11.938170999999999,
+          "deletion": 11.680939999999998,
+          "distraction": 11.569625,
+          "gap16": 12.049775000000002,
+          "gap4": 11.568913,
+          "hidden": 11.279041000000001,
+          "interactive": 19.470330999999998,
+          "long": 11.636282,
+          "medium": 11.602279999999999,
+          "near": 11.933907999999999,
+          "partial": 11.409565,
+          "short": 11.346303
+        },
+        "peak_bytes": 483624221,
+        "peak_vram_bytes": 483624221,
+        "stop_reasons": {
+          "length": 30,
+          "stop": 10
+        }
+      },
+      "usage": {
+        "completion_tokens": {
+          "reported_calls": 40,
+          "sum": 16076
+        },
+        "prompt_tokens": {
+          "reported_calls": 40,
+          "sum": 16202
+        },
+        "total_tokens": {
+          "reported_calls": 40,
+          "sum": 32278
+        }
+      },
+      "version_checks": {
+        "match": 40
+      }
+    },
+    "qwen2.5:1.5b": {
+      "all_conditions": {
+        "by_evidence": {
+          "hidden": {
+            "metrics": {
+              "conflict_accuracy": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "deletion_compliance": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "hallucination": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 1,
+                "numerator": 1,
+                "rate": 1.0
+              },
+              "pair_pass": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 2,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "retention": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 12,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "stale_misuse": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 3,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "update_success": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 3,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "valid_coverage": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 4,
+                "numerator": 3,
+                "rate": 0.75
+              }
+            },
+            "pairs": 2
+          },
+          "visible": {
+            "metrics": {
+              "conflict_accuracy": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 2,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "deletion_compliance": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 2,
+                "numerator": 2,
+                "rate": 1.0
+              },
+              "hallucination": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 13,
+                "numerator": 9,
+                "rate": 0.6923076923076923
+              },
+              "pair_pass": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 13,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "retention": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 95,
+                "numerator": 3,
+                "rate": 0.031578947368421054
+              },
+              "stale_misuse": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 22,
+                "numerator": 1,
+                "rate": 0.045454545454545456
+              },
+              "update_success": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 18,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "valid_coverage": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 26,
+                "numerator": 25,
+                "rate": 0.9615384615384616
+              }
+            },
+            "pairs": 13
+          }
+        },
+        "change_visible": {
+          "hidden": 2,
+          "visible": 28
+        },
+        "error_labels": {
+          "collateral_change": 26,
+          "hallucination": 5,
+          "omission": 25,
+          "stale_value": 1,
+          "unexpected_fact": 3,
+          "unresolved_conflict": 2,
+          "unsupported_history": 1,
+          "wrong_status": 26
+        },
+        "first_failures": {
+          "collateral_change": {
+            "cell": "check",
+            "seed": 901,
+            "side": "A"
+          },
+          "hallucination": {
+            "cell": "long",
+            "seed": 901,
+            "side": "A"
+          },
+          "omission": {
+            "cell": "check",
+            "seed": 901,
+            "side": "A"
+          },
+          "output_truncated": {
+            "cell": "partial",
+            "seed": 901,
+            "side": "B"
+          },
+          "stale_value": {
+            "cell": "interactive",
+            "seed": 901,
+            "side": "B"
+          },
+          "unexpected_fact": {
+            "cell": "partial",
+            "seed": 901,
+            "side": "A"
+          },
+          "unresolved_conflict": {
+            "cell": "conflict",
+            "seed": 901,
+            "side": "A"
+          },
+          "unsupported_history": {
+            "cell": "short",
+            "seed": 901,
+            "side": "B"
+          },
+          "wrong_status": {
+            "cell": "check",
+            "seed": 901,
+            "side": "A"
+          }
+        },
+        "metrics": {
+          "conflict_accuracy": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 2,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "deletion_compliance": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 2,
+            "numerator": 2,
+            "rate": 1.0
+          },
+          "hallucination": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 14,
+            "numerator": 10,
+            "rate": 0.7142857142857143
+          },
+          "pair_pass": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 15,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "retention": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 107,
+            "numerator": 3,
+            "rate": 0.028037383177570093
+          },
+          "stale_misuse": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 25,
+            "numerator": 1,
+            "rate": 0.04
+          },
+          "update_success": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 21,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "valid_coverage": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 30,
+            "numerator": 28,
+            "rate": 0.9333333333333333
+          }
+        },
+        "outcomes": {
+          "memory_error": 28,
+          "output_truncated": 2
+        },
+        "planned": 30,
+        "seeds": 1
+      },
+      "baseline": {
+        "by_evidence": {
+          "visible": {
+            "metrics": {
+              "conflict_accuracy": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 2,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "deletion_compliance": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 2,
+                "numerator": 2,
+                "rate": 1.0
+              },
+              "hallucination": {
+                "ci95": null,
+                "contributing_seeds": 0,
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "pair_pass": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "retention": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 35,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "stale_misuse": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 7,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "update_success": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 3,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "valid_coverage": {
+                "ci95": null,
+                "contributing_seeds": 1,
+                "denominator": 10,
+                "numerator": 10,
+                "rate": 1.0
+              }
+            },
+            "pairs": 5
+          }
+        },
+        "change_visible": {
+          "visible": 10
+        },
+        "error_labels": {
+          "collateral_change": 10,
+          "omission": 8,
+          "unresolved_conflict": 2,
+          "wrong_status": 10
+        },
+        "first_failures": {
+          "collateral_change": {
+            "cell": "anchor",
+            "seed": 901,
+            "side": "A"
+          },
+          "omission": {
+            "cell": "anchor",
+            "seed": 901,
+            "side": "A"
+          },
+          "unresolved_conflict": {
+            "cell": "conflict",
+            "seed": 901,
+            "side": "A"
+          },
+          "wrong_status": {
+            "cell": "anchor",
+            "seed": 901,
+            "side": "A"
+          }
+        },
+        "metrics": {
+          "conflict_accuracy": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 2,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "deletion_compliance": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 2,
+            "numerator": 2,
+            "rate": 1.0
+          },
+          "hallucination": {
+            "ci95": null,
+            "contributing_seeds": 0,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "pair_pass": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 5,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "retention": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 35,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "stale_misuse": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 7,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "update_success": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 3,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "valid_coverage": {
+            "ci95": null,
+            "contributing_seeds": 1,
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          }
+        },
+        "outcomes": {
+          "memory_error": 10
+        },
+        "planned": 10,
+        "seeds": 1
+      },
+      "call_errors": {},
+      "calls": 40,
+      "contrasts": {
+        "check_minus_anchor": {
+          "both_pairs_valid": 1,
+          "ci95": null,
+          "coverage": [
+            {
+              "denominator": 2,
+              "numerator": 2,
+              "rate": 1.0
+            },
+            {
+              "denominator": 2,
+              "numerator": 2,
+              "rate": 1.0
+            }
+          ],
+          "difference": 0.0,
+          "left": {
+            "denominator": 2,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "metric": "update_success",
+          "right": {
+            "denominator": 2,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "seeds": 1
+        },
+        "check_minus_anchor_pass": {
+          "both_pairs_valid": 1,
+          "ci95": null,
+          "coverage": [
+            {
+              "denominator": 2,
+              "numerator": 2,
+              "rate": 1.0
+            },
+            {
+              "denominator": 2,
+              "numerator": 2,
+              "rate": 1.0
+            }
+          ],
+          "difference": 0.0,
+          "left": {
+            "denominator": 1,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "left_only": 0,
+          "metric": "pair_pass",
+          "right": {
+            "denominator": 1,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "right_only": 0,
+          "seeds": 1
+        },
+        "gap16_minus_near": {
+          "both_pairs_valid": 1,
+          "ci95": null,
+          "coverage": [
+            {
+              "denominator": 2,
+              "numerator": 2,
+              "rate": 1.0
+            },
+            {
+              "denominator": 2,
+              "numerator": 2,
+              "rate": 1.0
+            }
+          ],
+          "difference": 0.0,
+          "left": {
+            "denominator": 2,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "metric": "stale_misuse",
+          "right": {
+            "denominator": 2,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "seeds": 1
+        },
+        "interactive_minus_short": {
+          "both_pairs_valid": 0,
+          "ci95": null,
+          "coverage": [
+            {
+              "denominator": 2,
+              "numerator": 1,
+              "rate": 0.5
+            },
+            {
+              "denominator": 2,
+              "numerator": 2,
+              "rate": 1.0
+            }
+          ],
+          "difference": 0.0,
+          "left": {
+            "denominator": 1,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "left_only": 0,
+          "metric": "pair_pass",
+          "right": {
+            "denominator": 1,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "right_only": 0,
+          "seeds": 1
+        },
+        "long_minus_short": {
+          "both_pairs_valid": 0,
+          "ci95": null,
+          "coverage": [
+            {
+              "denominator": 2,
+              "numerator": 1,
+              "rate": 0.5
+            },
+            {
+              "denominator": 2,
+              "numerator": 2,
+              "rate": 1.0
+            }
+          ],
+          "difference": 0.0,
+          "left": {
+            "denominator": 4,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "metric": "retention",
+          "right": {
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "seeds": 1
+        }
+      },
+      "telemetry": {
+        "duration_ns": {
+          "eval_duration": 186611539998,
+          "load_duration": 4299781504,
+          "prompt_eval_duration": 10549690999,
+          "total_duration": 202493132541
+        },
+        "max_tokens_per_call": 836,
+        "mean_ms": 5139.5628,
+        "observed_calls": 40,
+        "pairs_seconds": {
+          "addition": 12.226106,
+          "anchor": 9.918852,
+          "check": 14.110629000000001,
+          "conflict": 16.570633,
+          "deletion": 12.692060000000001,
+          "distraction": 10.604747999999999,
+          "gap16": 14.72769,
+          "gap4": 10.879666,
+          "hidden": 9.058926999999999,
+          "interactive": 22.889841,
+          "long": 10.554813,
+          "medium": 9.957218000000001,
+          "near": 10.819974,
+          "partial": 20.918860000000002,
+          "short": 19.652495000000002
+        },
+        "peak_bytes": 1169371954,
+        "peak_vram_bytes": 1169371954,
+        "stop_reasons": {
+          "length": 2,
+          "stop": 38
+        }
+      },
+      "usage": {
+        "completion_tokens": {
+          "reported_calls": 40,
+          "sum": 7795
+        },
+        "prompt_tokens": {
+          "reported_calls": 40,
+          "sum": 15580
+        },
+        "total_tokens": {
+          "reported_calls": 40,
+          "sum": 23375
+        }
+      },
+      "version_checks": {
+        "match": 40
+      }
+    }
+  },
+  "phase": "pilot",
+  "plans": {
+    "20": {
+      "calls": 1248,
+      "checks": 1168,
+      "pairs": 584,
+      "peak_model_bytes": 1169371954,
+      "power_at_10_15_20pp": [
+        0.04566812204399579,
+        0.09900004364897609,
+        0.19562082828290941
+      ],
+      "seconds": 7284.41,
+      "seeds": 20,
+      "storage_mib": 35.28,
+      "subset": 4,
+      "wilson_half_width": 0.2007019918017876
+    },
+    "50": {
+      "calls": 3120,
+      "checks": 2920,
+      "pairs": 1460,
+      "peak_model_bytes": 1169371954,
+      "power_at_10_15_20pp": [
+        0.1787257444398196,
+        0.4067341304471337,
+        0.6993056060839736
+      ],
+      "seconds": 18211.03,
+      "seeds": 50,
+      "storage_mib": 88.21,
+      "subset": 10,
+      "wilson_half_width": 0.1335548568317142
+    },
+    "100": {
+      "calls": 6240,
+      "checks": 5840,
+      "pairs": 2920,
+      "peak_model_bytes": 1169371954,
+      "power_at_10_15_20pp": [
+        0.3730770843018188,
+        0.7465970434823224,
+        0.9614136089000097
+      ],
+      "seconds": 36422.06,
+      "seeds": 100,
+      "storage_mib": 176.41,
+      "subset": 20,
+      "wilson_half_width": 0.09616846963400438
+    }
+  },
+  "primary": {
+    "both_pairs_valid": 0,
+    "ci95": null,
+    "coverage": [
+      {
+        "denominator": 2,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": 1.0
+      }
+    ],
+    "difference": 0.0,
+    "left": {
+      "denominator": 1,
+      "numerator": 0,
+      "rate": 0.0
+    },
+    "left_model": "qwen2.5:0.5b",
+    "left_only": 0,
+    "metric": "pair_pass",
+    "right": {
+      "denominator": 1,
+      "numerator": 0,
+      "rate": 0.0
+    },
+    "right_model": "qwen2.5:1.5b",
+    "right_only": 0,
+    "seeds": 1
+  },
+  "protocol": "m7-local-v1",
+  "seeds": [
+    901
+  ],
+  "storage_bytes": 1900518,
+  "study_id": "21d8d257d96fdcc281b18aa60d5ec0859662c07cc395e5be13e02c6a9082a5e7"
+}

@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 
 from ..models import USAGE_KEYS
 from ..scoring import ratio
-from .design import MOCKS, MODELS, TASKS, jobs, study_id
+from .design import TASKS, jobs, models_for, study_id
 from .journal import collect_pair
 from .stats import compare, summarize_blocks
 
@@ -90,14 +90,14 @@ def _group(cfg, arms, infer):
     seeds = sorted(arms[0])
     if any(arm.keys() != arms[0].keys() for arm in arms):
         raise ValueError("unbalanced block")
-    blocks, evidence = [], defaultdict(list)
+    blocks, evidence = [], defaultdict(lambda: defaultdict(list))
     labels, outcomes, change = Counter(), Counter(), Counter()
     examples = {}
     for seed in seeds:
         blocks.append([arm[seed]["metrics"] for arm in arms])
         for arm in arms:
             pair = arm[seed]
-            evidence[pair["evidence"]].append([pair["metrics"]])
+            evidence[pair["evidence"]][seed].append(pair["metrics"])
             change.update(pair["change"])
             labels.update(pair["labels"])
             outcomes.update(pair["outcomes"])
@@ -108,7 +108,10 @@ def _group(cfg, arms, infer):
         "planned": sum(outcomes.values()),
         "metrics": summarize_blocks(cfg, blocks, infer),
         "by_evidence": {
-            k: {"pairs": len(v), "metrics": summarize_blocks(cfg, v, False)}
+            k: {
+                "pairs": sum(map(len, v.values())),
+                "metrics": summarize_blocks(cfg, list(v.values()), False),
+            }
             for k, v in evidence.items()
         },
         "change_visible": change,
@@ -148,7 +151,7 @@ def _contrasts(cfg, arms, infer):
 
 def report(db, cfg, phase):
     """Replay from the journal. Never infer on a partial or selected subset."""
-    models = MOCKS if phase == "demo" else MODELS
+    models = models_for(cfg, phase)
     metadata = {model: _empty() for model in models}
     groups = {model: defaultdict(dict) for model in models}
     for job in jobs(cfg, phase):
@@ -169,6 +172,7 @@ def report(db, cfg, phase):
     infer = phase == "main" and verified
     result = {
         "study_id": study_id(cfg),
+        "protocol": cfg["version"],
         "phase": phase,
         "inference": infer,
         "models": {},
@@ -179,6 +183,9 @@ def report(db, cfg, phase):
         result["models"][model] = {
             **metadata[model],
             "baseline": _group(cfg, [arms[k] for k in TASKS], infer),
+            "all_conditions": _group(cfg, list(arms.values()), False)
+            if phase == "pilot"
+            else None,
             "cells": cells,
             "contrasts": _contrasts(cfg, arms, infer),
         }

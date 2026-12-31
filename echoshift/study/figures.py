@@ -38,6 +38,8 @@ def export_counts(data, stream):
     )
     for model, arm in data["models"].items():
         groups = {"baseline": arm["baseline"], **arm["cells"]}
+        if arm.get("all_conditions"):
+            groups["all_conditions"] = arm["all_conditions"]
         for cell, group in sorted(groups.items()):
             for key, value in group["metrics"].items():
                 writer.writerow(
@@ -62,6 +64,8 @@ def figure(data, cfg):
         "pilot": "真实小试 · 仅核验流程",
         "main": "正式实验" if data["inference"] else "正式采集 · 版本待核查",
     }[data["phase"]]
+    if data["phase"] == "pilot" and data["protocol"] == "m7-local-v1":
+        phase = "本地小试 · 单种子 · 禁止推断"
     models = list(data["models"])
     n = data["primary"]["seeds"]
     svg = [
